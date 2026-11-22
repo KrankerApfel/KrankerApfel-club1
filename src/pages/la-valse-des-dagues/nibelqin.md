@@ -146,7 +146,7 @@ L'élément causatif `ga` combiné aux déclinaisons du domaine directif `k-` pe
 
 Il existe quatre groupes de verbe classifiés selon la terminaison de leur infinitif. La majorité des verbe sont en -bet, certains sont en -jat, plus rarement en -set et enfin, seul les verbes dérivés des cinq sens sont en -aek. En Nibel'qin, *jae* signifit verbe. Ainsi, les groupes verbaux sont nommés *jae'bet*, *jae'jat*, *jae'set* et *jaek*.  
 
-Les verbes peuvent se conjuger à quatres temps, le passé, le passé continue, l'imparfait et le présent. Quant au futur, on l'exprime avec un auxiliaire. 
+Les verbes peuvent se conjuger à trois temps, le passé, le passé continue et le présent. Le futur n'est pas un temps à proprement parlé en Nibel'qin car il s'exprime soit en conjuguant au présent et en ajoutant un complément circonstanciel de temps dans le futur, soit avec un affixe. La section ["Expression du futur"](https://krankerapfel.club1.fr/pages/la-valse-des-dagues/nibelqin.html#Expressions-du-futur) y est consacrée.  
 
 Il n'y a pas de pronoms personels, ni de genres. La pluspart des verbes se conjugue selon les personnes et les nombres grammaticaux suivants : 
 
@@ -156,7 +156,7 @@ Il n'y a pas de pronoms personels, ni de genres. La pluspart des verbes se conju
 - la 1ère, 2ème et 3ème du pluriel large --> "nous", "vous", "iels" indénombrables ou en très grande quantité (foule, peuple, quantité indénombrable).
  
 
-### Jae'bet - Verbe du Ier groupe
+#### Jae'bet - Verbe du Ier groupe
 
 Les verbes en -bet ont leur radical qui se termine toujours par une voyelle.
 Ex : Zehe**bet** (diriger), Elu**bet** (allumer), Juni**bet** (brûler).
@@ -226,7 +226,8 @@ EXEMPLES
 
 Remarquez que lorsqu'une diphtongue n'existe pas dans la phonologie de la langue, la voyelle précédente est assimilée. C'est le cas pour zeheala → zehala, puisque la diphtongue "ea" n'existe pas. On remarque également qu'on écrit eluava et juniava pour garder la régularité de l'orthographe avec l'alphabet latin et non "elwava" ni "junjava" bien que cela correspond en effet au phonemes "w" et "j". 
 
-### Jae'jat - Verbe du IIer groupe
-### Jae'set - Verbe du IIIer groupe
-### Jaek - Verbe du IVer groupe
+#### Jae'jat - Verbe du IIer groupe
+#### Jae'set - Verbe du IIIer groupe
+#### Jaek - Verbe du IVer groupe
 
+### Expression du futur
