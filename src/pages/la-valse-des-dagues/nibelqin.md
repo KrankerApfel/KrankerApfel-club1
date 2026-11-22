@@ -205,7 +205,7 @@ EXEMPLES
 | **1pau** | Juniv | Junid | Junibed |
 | **2pau** | Junivi | Junidi | Junibdi |
 | **3pau** | Juniava | Juniada | Juniabda |
-| **1pl** | Juniib | Juniit | Junibelf |
+| **1pl** | Juniːb | Juniːt | Junibelf |
 | **2pl** | Junibiːbi | Junibeːti | Junibeːlfi |
 | **3pl** | Junibaːba | Juniteːtet | Junibeːluf |
 
