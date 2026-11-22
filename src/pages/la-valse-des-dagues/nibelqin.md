@@ -141,3 +141,93 @@ L'élément causatif `ga` combiné aux déclinaisons du domaine directif `k-` pe
 | **Déclaratif** | **ga ... kudo** « Parce que... » | **ga ... kuda** « Afin de / Pour... » | **ga ... kudu** « En vertu de... » | **ga ... kudae** « Par / En raison de [état]... » |
 | **Exemple d'interrogative** | *Gakudo djeqelbaek'dim ne Dead-Gweltot ?* « Pourquoi Gweltot-La-Forte à une belle architecture ? » | *Gakuda neheba aru ?* « Dans quel but prépare-t-on le bébé ? » | *Gakudu pedzar keber Kadogan balija'kda ?* « Quelle vertu les poussent à éduquer l'enfant Cadogan ? » | *Gakudae baliandreba ?* « À cause de quel état pleure-t-iel ? » |
 | **Exemple de déclarative** | *Djeqelbaek'dim ne Dead-Gweltot ga baek'dimberin kudo nivaqin.* « La belle architecture de Gweltot-La-Forte est parce que nous sommes un peuple de bâtisseurs. » | *Ga onaqiel'kde kuda.* « Afin de quitter la maison. » | *Nubeja Dead-Gweltot megratz ga djeqelbaek'dim kudu.* « On suggère de visiter Gweltot-La-Forte en vertu de la belle architecture. » |  |
+
+### Conjugaison
+
+Il existe quatre groupes de verbe classifiés selon la terminaison de leur infinitif. La majorité des verbe sont en -bet, certains sont en -jat, plus rarement en -set et enfin, seul les verbes dérivés des cinq sens sont en -aek. En Nibel'qin, *jae* signifit verbe. Ainsi, les groupes verbaux sont nommés *jae'bet*, *jae'jat*, *jae'set* et *jaek*.  
+
+Les verbes peuvent se conjuger à quatres temps, le passé, le passé continue, l'imparfait et le présent. Quant au futur, on l'exprime avec un auxiliaire. 
+
+Il n'y a pas de pronoms personels, ni de genres. La pluspart des verbes se conjugue selon les personnes et les nombres grammaticaux suivants : 
+
+- la 1ère, 2ème et 3ème du singulier --> "je", "tu", "iel". 
+- le 1ère, 2ème et 3ème du duel -->  "nous-deux", "vous-deux", "iels-deux"
+- la 1ère, 2ème et 3ème du paucal --> "nous", "vous", "iels" dénombrable (groupe, quantité dénombrable).  
+- la 1ère, 2ème et 3ème du pluriel large --> "nous", "vous", "iels" indénombrables ou en très grande quantité (foule, peuple, quantité indénombrable).
+ 
+
+### Jae'bet - Verbe du Ier groupe
+
+Les verbes en -bet ont leur radical qui se termine toujours par une voyelle.
+Ex : Zehe**bet** (diriger), Elu**bet** (allumer), Juni**bet** (brûler).
+
+| | Présent | Passé simple | Passé continue | 
+ |
+| :--- | :---: | :---: | :---: 
+| **1sg** | -b    | -t    | -ber | 
+| **2sg** | -bi   | -     | -bir |
+| **3sg** | -ba   | -tet  | -bara | 
+| **1du** | -l    | -tel  | -bel |
+| **2du** | -li   | -tli  | -bil | 
+| **3du** | -ala  | -atla | -abal | 
+| **1pau** | -v   | -d    | -bed | 
+| **2pau** | -vi  | -di   | -bdi |
+| **3pau** | -ava | -ada  | -abda |
+| **1pl** | -ːb   | -ːt   | -belf | 
+| **2pl** | -biːbi | -beːti  | -beːlfi | 
+| **3pl** | -baːba | -teːtet | -beːluf | 
+
+EXEMPLES
+
+| | Présent | Passé simple | Passé continue |
+| :--- | :---: | :---: | :---: |
+| **1sg** | Elub | Elut | Eluber |
+| **2sg** | Elubi | Elu | Elubir |
+| **3sg** | Eluba | Elutet | Elubara |
+| **1du** | Elul | Elutel | Elubel |
+| **2du** | Eluli | Elutli | Elubil |
+| **3du** | Eluala | Eluatla | Eluabal |
+| **1pau** | Eluv | Elud | Elubed |
+| **2pau** | Eluvi | Eludi | Elubdi |
+| **3pau** | Eluava | Eluada | Eluabda |
+| **1pl** | Eluːb | Eluut | Elubelf |
+| **2pl** | Elubiːbi | Elubeːti | Elubeːlfi |
+| **3pl** | Elubaːba | Eluteːtet | Elubeːluf |
+
+
+| | Présent | Passé simple | Passé continue |
+| :--- | :---: | :---: | :---: |
+| **1sg** | Junib | Junit | Juniber |
+| **2sg** | Junibi | Juni | Junibir |
+| **3sg** | Juniba | Junitet | Junibara |
+| **1du** | Junil | Junitel | Junibel |
+| **2du** | Junili | Junitli | Junibil |
+| **3du** | Junala | Junatla | Junabal |
+| **1pau** | Juniv | Junid | Junibed |
+| **2pau** | Junivi | Junidi | Junibdi |
+| **3pau** | Juniava | Juniada | Juniabda |
+| **1pl** | Juniib | Juniit | Junibelf |
+| **2pl** | Junibiːbi | Junibeːti | Junibeːlfi |
+| **3pl** | Junibaːba | Juniteːtet | Junibeːluf |
+
+| | Présent | Passé simple | Passé continue |
+| :--- | :---: | :---: | :---: |
+| **1sg** | Zeheb | Zehet | Zeheber |
+| **2sg** | Zehebi | Zehe | Zehebir |
+| **3sg** | Zeheba | Zehetet | Zehebara |
+| **1du** | Zehel | Zehetel | Zehebel |
+| **2du** | Zeheli | Zehetli | Zehebil |
+| **3du** | Zehala | Zehatla | Zehabal |
+| **1pau** | Zehev | Zehed | Zehebed |
+| **2pau** | Zehevi | Zehedi | Zehebdi |
+| **3pau** | Zehava | Zehada | Zehabda |
+| **1pl** | Zeheːb | Zeheːt | Zehebelf |
+| **2pl** | Zehebiːbi | Zehebeːti | Zehebeːlfi |
+| **3pl** | Zehebaːba | Zeheteːtet | Zehebeːluf |
+
+Remarquez que lorsqu'une diphtongue n'existe pas dans la phonologie de la langue, la voyelle précédente est assimilée. C'est le cas pour zeheala → zehala, puisque la diphtongue "ea" n'existe pas. On remarque également qu'on écrit eluava et juniava pour garder la régularité de l'orthographe avec l'alphabet latin et non "elwava" ni "junjava" bien que cela correspond en effet au phonemes "w" et "j". 
+
+### Jae'jat - Verbe du IIer groupe
+### Jae'set - Verbe du IIIer groupe
+### Jaek - Verbe du IVer groupe
+

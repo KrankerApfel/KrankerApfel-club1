@@ -84,3 +84,12 @@ Les fichiers dans `src/pages/` peuvent être :
 - `.md` : Converti en HTML et inséré dans `{{content}}` (déjà enveloppé dans `<main><article>` dans le template)
 
 Le dossier `src/articles/` est optionnel. S'il n'existe pas, le build continue sans erreur.
+
+# Idées
+
+- [] Un dragon de compagnie que l'on peut patpat ou à qui on peux donner des offrandes
+- [] Console
+    * [] Outils pour mes conlangs (conjugate, declinate, phonoderivate, dico, etc...)
+    * [] Outils pour le hongrois (coloration syntaxique, découpage, etc...)
+    * [] Naviguer sur le site (cd comme sur Rune)
+    * [] Cmd pour intéragir avec le dragon
