@@ -162,8 +162,7 @@ Les verbes en -bet ont leur radical qui se termine toujours par une voyelle.
 Ex : Zehe**bet** (diriger), Elu**bet** (allumer), Juni**bet** (brûler).
 
 | | Présent | Passé simple | Passé continue | 
- |
-| :--- | :---: | :---: | :---: 
+| :--- | :---: | :---: | :---: |
 | **1sg** | -b    | -t    | -ber | 
 | **2sg** | -bi   | -     | -bir |
 | **3sg** | -ba   | -tet  | -bara | 
