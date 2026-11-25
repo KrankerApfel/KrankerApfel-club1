@@ -124,7 +124,7 @@ a:hover {
 }
 
 
-aside {
+#sidebar {
     background-color: var(--bg-panel); 
     border-right: 1px solid var(--border-color);
     box-sizing: border-box;
@@ -139,7 +139,7 @@ aside {
     transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-body.sidebar-closed aside {
+body.sidebar-closed #sidebar {
     width: 68px;
     overflow: hidden;
 }
@@ -377,12 +377,6 @@ article th {
     font-size: 0.78rem;
 }
 
-.conlang-main {
-    max-width: none;
-    margin: 0;
-    padding: 0;
-}
-
 .conlang-page {
     width: 100%;
     max-width: none;
@@ -392,28 +386,25 @@ article th {
 }
 
 .conlang-page-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(190px, 240px);
-    align-items: start;
-    gap: 16px;
+    display: flow-root;
 }
 
 aside.conlang-infobox {
+    float: right;
     position: static;
-    width: auto;
+    background-color: var(--bg-panel);
+    width: 240px;
+    max-width: 100%;
     height: auto;
+    max-height: none;
     overflow: visible;
+    margin: 0 0 16px 16px;
     padding: 8px;
     border: 1px solid var(--border-color);
-    z-index: 1;
+    box-sizing: border-box;
     transition: none;
     font-size: 0.78rem;
     line-height: 1.4;
-}
-
-body.sidebar-closed aside.conlang-infobox {
-    width: auto;
-    overflow: visible;
 }
 
 .conlang-infobox h2 {
@@ -437,23 +428,16 @@ body.sidebar-closed aside.conlang-infobox {
     width: 38%;
 }
 
-.conlang-article-content {
-    min-width: 0;
-}
-
 .conlang-article-content > h1:first-child {
     margin-top: 0.3em;
 }
 
 .conlang-phonology-inventories {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
+    display: block;
 }
 
 .conlang-matrix {
-    flex: 1 1 0;
-    min-width: 0;
+    width: 100%;
     margin: 24px 0;
 }
 
@@ -504,7 +488,6 @@ body.sidebar-closed aside.conlang-infobox {
 }
 
 .conlang-vowel-chart {
-    flex: 0 0 300px;
     width: 300px;
     max-width: 300px;
     margin: 24px 0;
@@ -567,30 +550,13 @@ body.sidebar-closed aside.conlang-infobox {
         padding: 20px 16px 48px;
     }
 
-    .conlang-page-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
-    }
-
     aside.conlang-infobox {
-        grid-column: 1;
-        grid-row: 1;
-        position: static;
-        max-height: none;
+        float: none;
+        width: 100%;
+        margin: 0 0 16px;
     }
 
-    .conlang-article-content {
-        grid-column: 1;
-        grid-row: 2;
-    }
-
-    .conlang-phonology-inventories {
-        flex-direction: column;
-    }
-
-    .conlang-matrix,
     .conlang-vowel-chart {
-        flex: none;
         width: 100%;
     }
 
