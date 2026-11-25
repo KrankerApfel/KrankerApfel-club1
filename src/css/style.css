@@ -167,7 +167,7 @@ nav ul { list-style-type: none; }
 
 .blog-title {
     display: block;
-    margin: 0;
+    margin: 10px;
     border: 0;
     color: var(--text-main);
     font-family: var(--font-serif);
