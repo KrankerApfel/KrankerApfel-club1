@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const { marked } = require('marked');
 const matter = require('gray-matter');
 const chokidar = require('chokidar');
+const { minify } = require('terser');
 
 const SRC_DIR = path.join(__dirname, 'src');
 const BUILD_DIR = path.join(__dirname, 'build');
@@ -55,7 +56,6 @@ const SCRIPT_VERSION = crypto.createHash('sha256')
     .update(fs.readFileSync(path.join(SRC_DIR, 'js', 'sidebar.js')))
     .digest('hex')
     .slice(0, 8);
-
 async function cleanBuild() {
     console.log('Cleaning build directory...');
     if (await fs.pathExists(BUILD_DIR)) {
@@ -64,16 +64,46 @@ async function cleanBuild() {
     await fs.ensureDir(BUILD_DIR);
 }
 
+async function minifyScripts(directory) {
+    const entries = await fs.readdir(directory, { withFileTypes: true });
+
+    await Promise.all(entries.map(async (entry) => {
+        const filePath = path.join(directory, entry.name);
+        if (entry.isDirectory()) {
+            await minifyScripts(filePath);
+            return;
+        }
+
+        if (!entry.isFile() || path.extname(entry.name).toLowerCase() !== '.js') {
+            return;
+        }
+
+        const source = await fs.readFile(filePath, 'utf-8');
+        const result = await minify(source);
+        if (typeof result.code !== 'string') {
+            throw new Error(`Terser did not produce output for ${filePath}.`);
+        }
+
+        await fs.writeFile(filePath, result.code);
+    }));
+}
+
 async function copyAssets() {
     console.log('Copying assets...');
     const cssSrc = path.join(SRC_DIR, 'css');
     const jsSrc = path.join(SRC_DIR, 'js');
+    const fontsSrc = path.join(SRC_DIR, 'fonts');
 
     if (await fs.pathExists(cssSrc)) {
         await fs.copy(cssSrc, path.join(BUILD_DIR, 'css'));
     }
     if (await fs.pathExists(jsSrc)) {
-        await fs.copy(jsSrc, path.join(BUILD_DIR, 'js'));
+        const jsBuildDir = path.join(BUILD_DIR, 'js');
+        await fs.copy(jsSrc, jsBuildDir);
+        await minifyScripts(jsBuildDir);
+    }
+    if (await fs.pathExists(fontsSrc)) {
+        await fs.copy(fontsSrc, path.join(BUILD_DIR, 'fonts'));
     }
 
     const favicon = path.join(SRC_DIR, 'favicon.png');
@@ -311,11 +341,11 @@ async function processPages() {
             }
 
             const ext = path.extname(entry).toLowerCase();
-            const outputPath = path.join(
-                buildPagesDir,
-                relativePath,
-                `${path.basename(entry, ext)}.html`
-            );
+            const pageName = path.basename(entry, ext);
+            const outputDirectory = relativePath === '' && pageName.toLowerCase() === 'index'
+                ? BUILD_DIR
+                : path.join(buildPagesDir, relativePath);
+            const outputPath = path.join(outputDirectory, `${pageName}.html`);
             const relativeOutputPath = path.join(relativePath, `${path.basename(entry, ext)}.html`);
 
             if (ext === '.html') {

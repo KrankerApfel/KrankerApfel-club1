@@ -4,21 +4,65 @@ T-MEEY CAPUCCINO THEME by KrankerApfel
 
 :root {
     --bg-main: #fbf7ee;        
-    --bg-panel: #f4edd9;        
+    --bg-panel: #f4edd9;   
+    --bg-light: #fffdf8;        
     --text-main: #3e332c;
     --text-second: #7c6a5e;       
     --accent-color: #b07d62;    
     --accent-hover: #8d5b40;    
-    --border-color: #e6dcc6;    
+    --border-color: #e6dcc6;  
+    --primary-color: #508544;  
     --sidebar-number-indent: 6px;
     
-    /* TODO typographie post-binaire collectif bye bye binary */
-    --font-serif: 'Georgia', 'Times New Roman', serif;
+    --font-serif: 'Adelphe', Georgia, 'Times New Roman', serif;
+    --font-h1-medieval: 'UnormativeFraktur', Georgia, 'Times New Roman', serif;
     --font-mono: 'Courier New', Courier, monospace;
+
+}
+
+@font-face {
+  font-family: "Adelphe";
+  src: url("../fonts/Adelphe-FructidorRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Adelphe";
+  src: url("../fonts/Adelphe-FructidorItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Adelphe";
+  src: url("../fonts/Adelphe-FructidorBold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Adelphe";
+  src: url("../fonts/Adelphe-FructidorBoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UnormativeFraktur";
+  src: url("../fonts/UnormativeFraktur.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 body {
-    background-color: var(--bg-main);
+    background-image: url('https://static.nationalgeographic.fr/files/styles/image_3200/public/bal1130831.webp?w=1600&h=900');
+    background-attachment: fixed;
     color: var(--text-main);
     font-family: var(--font-serif);
     font-size: 1.1rem;
@@ -39,7 +83,7 @@ body.sidebar-closed {
 
 main, header, footer {
     width: 100%;
-    max-width: 680px; 
+    max-width: 880px; 
     padding: 20px;
     margin: 0 auto;
     box-sizing: border-box;
@@ -47,6 +91,7 @@ main, header, footer {
 
 main {
     grid-column: 2;
+
 }
 
 h1, h2, h3 {
@@ -59,7 +104,9 @@ h1, h2, h3 {
 }
 
 h1 { 
-    font-size: 2.2rem; 
+    font-family: var(--font-h1-medieval);
+    font-weight: 400;
+    font-size: 2.5rem; 
     border-bottom: 1px solid var(--border-color); 
     padding-bottom: 12px; 
 }
@@ -67,8 +114,8 @@ h2 { font-size: 1.6rem; }
 h3 { font-size: 1.25rem; }
 
 a {
-    color: var(--accent-color);
-    text-decoration: none;
+    color: var(--primary-color);
+    text-decoration:none;
     transition: all 0.2s ease;
 }
 
@@ -293,7 +340,7 @@ body.sidebar-closed .panel-section.active a.active-page::before {
 code, pre, [lang^="art-x-"] {
     font-family: var(--font-mono);
     background-color: var(--bg-panel);
-    color: #5c674e; 
+    color: #3d6a03; 
     padding: 3px 6px;
     border-radius: 4px;
     font-size: 0.9em;
@@ -315,6 +362,12 @@ blockquote {
     font-style: italic;
 }
 
+article {
+    background-color: var(--bg-main);
+    padding: 24px;
+    margin-top: 20dvh;
+}
+
 article table {
     display: block;
     max-width: 100%;
@@ -322,14 +375,19 @@ article table {
     overflow-x: auto;
     border-collapse: collapse;
     font-size: 0.9rem;
+    
 }
 
 article th,
 article td {
     padding: 8px 10px;
     border: 1px solid var(--border-color);
-    text-align: left;
-    vertical-align: top;
+    text-align: center;
+    vertical-align: center;
+}
+
+article tbody tr:nth-child(even) {
+    background-color: var(--bg-light);
 }
 
 article th {
