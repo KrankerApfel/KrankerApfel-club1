@@ -231,3 +231,137 @@ Remarquez que lorsqu'une diphtongue n'existe pas dans la phonologie de la langue
 #### Jaek - Verbe du IVer groupe
 
 ### Expression du futur
+
+
+## Syntaxe
+
+En Nibelqin, l'ordre des mots est crucial pour comprendre leur fonction
+syntaxique, c’est-à-dire, leur rôle dans la phrase.
+Le mot ou syntagme portant l’information la plus importante est placée en
+premier. On dit qu’il contient l’information capitale, qu’il est de poids ou
+d’importance supérieur, ou encore qu’il porte l’emphase. Ainsi, les éléments
+s’ordonne dans l’ordre décroissant de leur poids. C’est ce qu’on appelle l’ordre
+du poids des syntagmes.
+Une conséquence de ce fonctionnement est que l’intention du locuteur sur ce
+qu’iel veut mettre en lumière, soit ce qu’iel considère comme important, peut
+modifier cet ordre. C’est pourquoi il existe des règles de priorité et des
+éléments invariables en position appelés des statiques.
+
+📖 Règles des poids de syntagmes
+→
+Action > Objet > comp. Agent
+
+L’action, généralement indiqué par un verbe, renseigne l’information la plus
+capitale, puisqu’elle est la raison pour laquelle la phrase est énoncée. De plus,
+en Nibelung, la terminaison d’un verbe conjugué indique sans ambiguïté à
+quelle personne et à quel temp l’action est effectuée. En somme, un verbe
+conjugué compte trois poids d’informations et se place en tête de phrase.
+L’agent qui initie l’action est une précision optionnelle. En effet, puisque le
+verbe conjugué informe déjà des informations de temps et de personnes, et
+que c’est souvent les seules informations qui intéresse l’interlocuteur
+nibelophone, son absence gêne rarement la compréhension de la phrase. Cela
+s’explique par la culture très communautaire du peuple de Nibel, qui agissent
+rarement seule, l’agent est donc souvent une masse ou déductible du
+contexte. Si l’on souhaite préciser qui agit, on utilise un complément d’agent
+qui se place en dernier de par son caractère optionnelle.
+
+L’objet, généralement indiqué par un Complément d’Objet Direct ou Indirecte,
+complète le verbe en indiquant qui subit l’action. C’est la seconde information
+la plus importante et se place donc juste après le verbe.
+
+Certains verbes ont une particule qui change leur signification. Cette particule
+est donc porteuse d’informations. Néanmoins, on la place après l’objet pour
+forcer l’interlocuteur à attendre la fin pour connaître l’information complète. Il
+s’agit donc du seul moment où un syntagme de poids fort, ici la particule, est
+placé après un élément de poids inférieur, ici l’objet. On appelle cela, la règle
+de l’encadrement de l’objet.
+
+📖 Règle de l’encadrement de l’objet
+→
+Action > Objet > Particule > comp. Agent
+
+Remarquons que les
+verbes à particule sont généralement lié à l’expression de la direction ou de la
+position. Par conséquent, les nibelophones vont naturellement être attentifs à
+la suite de la phrase pour repérer le reste de l’information capitale.
+
+Ajout et déplacement d’emphase
+Lorsqu’il y a un verbe conjugué, il est placé par défaut en premier. C’est
+l’emphase naturelle d’une locution nibeline.
+
+📖 Ex : Neheba aru.
+[iel] prépare [le] bébé.
+⇒ On prépare le bébé.
+
+Ajouter une précision sur l’agent avec un complément d’agent porte
+automatiquement l’attention de l’interlocuteur sur cette information. Par
+conséquent, une emphase dite secondaire est placée sur ce complément.
+Néanmoins, son poids restant inférieur à l’action qui, avec ses trois poids
+d’information, porte l’emphase principale, sa position demeure la dernière.
+Dans l’exemple ci-dessous, le mot portant l’emphase secondaire est souligné.
+
+📖 Ex : Neheba aru baba.
+[iel] prépare [le] bébé[,] papa.
+⇒ Il prépare le bébé, papa.
+
+Parfois, on souhaite mettre l’accent sur un élément autre que l’action dans
+notre phrase. C’est le cas par exemple quand on répond à une question :
+- Où est le nourrisson ?
+- Le nourrisson, on le prépare.
+
+Ou que l’information la plus importante n’est simplement pas contenu dans
+l’action :
+- De l’eau, il sortait des vaches.
+- Des vaches sortaient de l’eau.
+Dans la première phrase, on comprend bien que le narrateur souhaite que l’on
+porte notre attention d’avantage sur l’eau que sur les vaches. L’emphase que
+l’on porte naturellement sur “les vaches” en français dans la seconde phrase,
+est déplacé sur “l’eau” dans la première phrase.
+En Nibelung déplacer
+
+l’emphase principale sur l’objet, se fait grâce à la règle d’Inversion Verbe-
+Objet. Cela peut se traduire par la voix passive en français.
+
+
+📖 Règle d’Inversion Verbe-Objet
+A) Emphase principale déplacée sur l’objet
+
+→ Aru neheba.
+[le] bébé[, iel] prépare.
+⇒ Le bébé, on le prépare.
+
+B) Emphase principale déplacée sur l’objet et précision de l’agent
+→ Aru neheba baba.
+[le] bébé[, iel] prépare[,] papa.
+⇒ Le bébé, il est préparé par papa.
+
+Lorsque le verbe présente une particule, et que l’emphase est déplacée sur
+l’objet, la règle d’Inversion Verbe-Objet prime sur la règle d’encadrement.
+L’agent, de part son caractère optionnelle, restera toujours en dernière
+position avec une emphase secondaire. On remarque donc que l’agent est un
+statique, sa position sera toujours en dernier peut importe l’intention du
+locuteur, il est donc un point de repère dans la phrase.
+
+
+📖 Règle de priorité de l’Inversion Verbe-Objet
+
+A ) Emphase principale sur l’action.
+→ Kaleba zuura kuda.
+[iel] possède [la] pomme + part. transmission.
+⇒ On donne la pomme
+
+B ) Emphase principale déplacée sur l’objet : priorité à l’inversion
+→ Zuura kaleba kuda.
+[la] pomme [iel] possède + part. transmission.
+⇒ La pomme, on l’a donne
+
+A’ ) Emphase principale sur l’action et précision de l’agent.
+→ Kaleba zuura kuda mama.
+[iel] possède [la] pomme + part. transmission[,] maman.
+⇒ Elle donne la pomme, maman
+
+B’ ) Emphase principale déplacée sur l’objet et précision de l’agent :
+priorité à l’inversion
+→ Zuura kaleba kuda mama.
+[la] pomme [iel] possède + part. transmission.
+⇒ La pomme, elle est donné par maman.

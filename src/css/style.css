@@ -383,6 +383,7 @@ article th {
     margin: 0;
     padding: 24px 32px 56px;
     box-sizing: border-box;
+    text-align: justify;
 }
 
 .conlang-page-layout {
