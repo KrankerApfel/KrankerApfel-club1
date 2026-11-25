@@ -93,6 +93,7 @@ async function copyAssets() {
     const cssSrc = path.join(SRC_DIR, 'css');
     const jsSrc = path.join(SRC_DIR, 'js');
     const fontsSrc = path.join(SRC_DIR, 'fonts');
+    const imagesSrc = path.join(SRC_DIR, 'img');
 
     if (await fs.pathExists(cssSrc)) {
         await fs.copy(cssSrc, path.join(BUILD_DIR, 'css'));
@@ -104,6 +105,9 @@ async function copyAssets() {
     }
     if (await fs.pathExists(fontsSrc)) {
         await fs.copy(fontsSrc, path.join(BUILD_DIR, 'fonts'));
+    }
+    if (await fs.pathExists(imagesSrc)) {
+        await fs.copy(imagesSrc, path.join(BUILD_DIR, 'img'));
     }
 
     const favicon = path.join(SRC_DIR, 'favicon.png');

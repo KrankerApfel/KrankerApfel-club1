@@ -8,8 +8,6 @@ function getSiteRootUrl() {
     return new URL(siteRootPath, window.location.origin);
 }
 
-const sidebarStateKey = 'sidebar-closed';
-
 document.addEventListener('DOMContentLoaded', () => {
     const siteRootUrl = getSiteRootUrl();
 
@@ -50,23 +48,32 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    const navButton = document.querySelector('.btn-nav');
-    const sidebarClosed = sessionStorage.getItem(sidebarStateKey) === 'true';
-
-    if (sidebarClosed) {
-        document.body.classList.add('sidebar-closed');
-        if (navButton) {
-            navButton.textContent = '>>';
-        }
-    }
-
-    if (!navButton) {
+    const sidebar = document.querySelector('#sidebar');
+    if (!sidebar || !window.matchMedia('(hover: hover)').matches) {
+        document.body.classList.remove('sidebar-closed');
         return;
     }
 
-    navButton.addEventListener('click', () => {
-        const isClosed = document.body.classList.toggle('sidebar-closed');
-        sessionStorage.setItem(sidebarStateKey, String(isClosed));
-        navButton.textContent = isClosed ? '>>' : '<<';
+    const closeSidebar = () => {
+        if (!sidebar.matches(':hover') && !sidebar.contains(document.activeElement)) {
+            document.body.classList.add('sidebar-closed');
+        }
+    };
+
+    if (sidebar.matches(':hover')) {
+        document.body.classList.remove('sidebar-closed');
+    }
+
+    sidebar.addEventListener('mouseenter', () => {
+        document.body.classList.remove('sidebar-closed');
+    });
+    sidebar.addEventListener('mouseleave', closeSidebar);
+    sidebar.addEventListener('focusin', () => {
+        document.body.classList.remove('sidebar-closed');
+    });
+    sidebar.addEventListener('focusout', (event) => {
+        if (!sidebar.contains(event.relatedTarget)) {
+            closeSidebar();
+        }
     });
 });

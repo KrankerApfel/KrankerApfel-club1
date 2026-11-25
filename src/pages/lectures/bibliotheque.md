@@ -20,7 +20,7 @@ title: "Bibliothèque"
       <td><a href="https://www.epistolads.net/book/data/1026"><em>Le Sildaros</em></a></td>
       <td>Mr. Oriendo</td>
       <td>Dark Fantasy</td>
-      <td>L'univers est riche et l'intrigue politique spatiale est captivante dès le premier chapitre.</td>
+      <td>L'univers est riche et l'intrigue est captivante dès le premier chapitre.</td>
       <td><a href="pages/lectures/lectures.html#Le-Sildaros">1</a></td>
       <td>En cours</td>
       <td><time datetime="2026-11-14">14.11.2026</time></td>
