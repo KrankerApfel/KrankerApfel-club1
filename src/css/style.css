@@ -11,7 +11,8 @@ T-MEEY CAPUCCINO THEME by KrankerApfel
     --accent-color: #b07d62;    
     --accent-hover: #8d5b40;    
     --border-color: #e6dcc6;  
-    --primary-color: #508544;  
+    --primary-color: #508544;
+    --secondary-color: #3dc114;  
     --sidebar-number-indent: 6px;
     
     --font-serif: 'Adelphe', Georgia, 'Times New Roman', serif;
@@ -307,13 +308,27 @@ body.sidebar-closed .panel-section.active a.active-page::before {
 }
 
 /* mots de conlang */
-code, pre, [lang^="art-x-"] {
+code, pre, summary {
     font-family: var(--font-mono);
     background-color: var(--bg-panel);
-    color: #3d6a03; 
     padding: 3px 6px;
-    border-radius: 4px;
-    font-size: 0.9em;
+}
+
+details{
+    background-color: var(--border-color);
+    padding: 0px;
+    border-radius: 0px 0px 4px 4px;
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+}
+
+details>p{
+    padding: 5px;
+}
+
+[lang^="lg-"]{
+    color : var(--secondary-color);
+    font-weight: bold;
 }
 
 pre {
