@@ -45,4 +45,4 @@ Maintenant, à vous de bosser. Comment diriez-vous en hongrois "Bon matin", "Bon
 ==> remarquons que si le mot se termine par une voyelle, celle-ci s'allonge en prenant un accent juste avant la marque de l'accusatif.</p>
 </details>
 
-Excellent, excellent. Nous arrivons à terme de cette première leçon et pour vous quitter sur une taquinnerie, je clôture par un mot que vous ne connaissez pas encore : <span lang="lg-hu">viszlát !</span>
+Excellent, excellent. Nous arrivons à terme de cette première leçon et pour vous quitter sur une taquinnerie, je clôture par un mot que vous ne connaissez pas : <span lang="lg-hu">viszlát !</span>
