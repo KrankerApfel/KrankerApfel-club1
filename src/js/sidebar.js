@@ -27,7 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (activeLink) {
         activeLink.link.classList.add('active-page');
-        activeLink.link.closest('.panel-section')?.classList.add('active');
+        const activePanel = activeLink.link.closest('.panel-section');
+        activePanel?.classList.add('active');
+        activePanel?.previousElementSibling?.setAttribute('aria-expanded', 'true');
     }
 
     document.querySelectorAll('.nav-main > li > a').forEach((link) => {
@@ -36,14 +38,17 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        link.setAttribute('aria-expanded', String(panel.classList.contains('active')));
         link.addEventListener('click', (event) => {
             event.preventDefault();
             const isOpen = panel.classList.contains('active');
             document.querySelectorAll('.panel-section.active').forEach((openPanel) => {
                 openPanel.classList.remove('active');
+                openPanel.previousElementSibling?.setAttribute('aria-expanded', 'false');
             });
             if (!isOpen) {
                 panel.classList.add('active');
+                link.setAttribute('aria-expanded', 'true');
             }
         });
     });

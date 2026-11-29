@@ -232,20 +232,23 @@ body.sidebar-closed .panel-section.active ul {
     list-style: none;
 }
 
-body.sidebar-closed .panel-section.active a {
+body.sidebar-closed .panel-section.active a,
+body.sidebar-closed .panel-section.active .menu-item-label {
     padding: 2px 0;
     font-size: 0;
     white-space: nowrap;
 }
 
-body.sidebar-closed .panel-section.active a::before {
+body.sidebar-closed .panel-section.active a::before,
+body.sidebar-closed .panel-section.active .menu-item-label::before {
     content: attr(data-compact-number);
     font-size: 0.7rem;
     margin-left: var(--sidebar-number-indent);
     margin-right: 0.25em;
 }
 
-body.sidebar-closed .panel-section.active .panel-group a {
+body.sidebar-closed .panel-section.active .panel-group a,
+body.sidebar-closed .panel-section.active .panel-group .menu-item-label {
     padding-left: 12px;
 }
 
@@ -257,7 +260,8 @@ body.sidebar-closed .panel-section.active .panel-group a {
     padding: 0;
 }
 
-.nav-main a {
+.nav-main a,
+.nav-main .menu-item-label {
     color: var(--text-main);
     border-bottom: none;
     display: block;

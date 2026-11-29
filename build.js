@@ -10,6 +10,8 @@ const SRC_DIR = path.join(__dirname, 'src');
 const BUILD_DIR = path.join(__dirname, 'build');
 const COMPONENTS_DIR = path.join(SRC_DIR, 'components');
 const TEMPLATE_PATH = path.join(SRC_DIR, 'template.html');
+const SIDEBAR_TEMPLATE_PATH = path.join(COMPONENTS_DIR, 'sidebar.html');
+const ARTICLES_DIRECTORY_NAME = 'articles';
 const PHONEME_AUDIO_FILES = {
     'p': 'Voiceless bilabial plosive.ogg',
     'b': 'Voiced bilabial plosive.ogg',
@@ -117,6 +119,13 @@ async function copyAssets() {
 }
 
 async function loadComponent(name) {
+    if (name === 'sidebar') {
+        const generatedSidebarPath = path.join(BUILD_DIR, 'components', 'sidebar.html');
+        if (await fs.pathExists(generatedSidebarPath)) {
+            return await fs.readFile(generatedSidebarPath, 'utf-8');
+        }
+    }
+
     const componentPath = path.join(COMPONENTS_DIR, `${name}.html`);
     if (await fs.pathExists(componentPath)) {
         return await fs.readFile(componentPath, 'utf-8');
@@ -321,6 +330,215 @@ async function processMarkdownFile(filePath, outputPath) {
     return { skipped: false, data };
 }
 
+const SECTION_ICONS = {
+    hongrois: '🌏︎',
+    'la-valse-des-dagues': '🗡',
+    lavieenmoinsnulle: '❤',
+    lectures: '🕮',
+};
+
+function humanizeMenuName(name) {
+    return name
+        .replace(/-/g, ' ')
+        .replace(/\b\w/g, (character) => character.toUpperCase());
+}
+
+function getMenuLabel(name) {
+    return humanizeMenuName(name);
+}
+
+async function getMenuPage(markdownPath, pagesDir, labelName) {
+    const fileContent = await fs.readFile(markdownPath, 'utf-8');
+    const { data } = matter(fileContent);
+    const extension = path.extname(markdownPath);
+    const relativePagePath = path.relative(
+        pagesDir,
+        markdownPath.slice(0, -extension.length)
+    ).split(path.sep).join('/');
+
+    return {
+        label: getMenuLabel(labelName),
+        href: data.draft === true ? null : `pages/${relativePagePath}.html`,
+        draft: data.draft === true,
+    };
+}
+
+async function getMenuEntries(directory, pagesDir, skipPageName = null, entries = null) {
+    if (path.basename(directory).toLowerCase() === ARTICLES_DIRECTORY_NAME) {
+        return [];
+    }
+
+    const currentEntries = entries || await fs.readdir(directory, { withFileTypes: true });
+    const items = [];
+
+    for (const entry of currentEntries.filter((item) =>
+        item.isDirectory() && item.name.toLowerCase() !== ARTICLES_DIRECTORY_NAME
+    ).sort((a, b) => a.name.localeCompare(b.name))) {
+        const childDirectory = path.join(directory, entry.name);
+        const childEntries = await fs.readdir(childDirectory, { withFileTypes: true });
+        const matchingPage = childEntries.find((item) =>
+            item.isFile()
+            && path.extname(item.name).toLowerCase() === '.md'
+            && path.basename(item.name, path.extname(item.name)).toLowerCase() === entry.name.toLowerCase()
+        );
+        const page = matchingPage
+            ? await getMenuPage(
+                path.join(childDirectory, matchingPage.name),
+                pagesDir,
+                entry.name
+            )
+            : null;
+        const children = await getMenuEntries(
+            childDirectory,
+            pagesDir,
+            matchingPage ? matchingPage.name : null,
+            childEntries
+        );
+
+        items.push({
+            name: entry.name,
+            kind: 'directory',
+            label: page
+                ? page.label
+                : getMenuLabel(entry.name),
+            href: page ? page.href : null,
+            children,
+        });
+    }
+
+    for (const entry of currentEntries.filter((item) =>
+        item.isFile()
+        && path.extname(item.name).toLowerCase() === '.md'
+        && item.name !== skipPageName
+    )) {
+        const markdownPath = path.join(directory, entry.name);
+        const page = await getMenuPage(
+            markdownPath,
+            pagesDir,
+            path.basename(markdownPath, path.extname(markdownPath))
+        );
+        if (page.draft) {
+            continue;
+        }
+
+        items.push({
+            name: path.basename(markdownPath, path.extname(markdownPath)),
+            kind: 'page',
+            label: page.label,
+            href: page.href,
+            children: [],
+        });
+    }
+
+    return items.sort((a, b) =>
+        a.name.localeCompare(b.name) || a.kind.localeCompare(b.kind)
+    );
+}
+
+function renderMenuItems(items, numberPrefix = '') {
+    return items.map((item, index) => {
+        const number = numberPrefix
+            ? `${numberPrefix}.${index + 1}`
+            : `${index + 1}.`;
+        const children = renderMenuItems(item.children, numberPrefix
+            ? `${numberPrefix}.${index + 1}`
+            : `${index + 1}`);
+        const childList = children
+            ? `<ul class="panel-group">${children}</ul>`
+            : '';
+
+        const label = item.href
+            ? `<a href="${escapeHtml(item.href)}" data-compact-number="${number}">${escapeHtml(item.label)}</a>`
+            : `<span class="menu-item-label" data-compact-number="${number}">${escapeHtml(item.label)}</span>`;
+
+        return `<li class="panel-list">${label}${childList}</li>`;
+    }).join('');
+}
+
+async function getSidebarSections(pagesDir) {
+    if (!(await fs.pathExists(pagesDir))) {
+        return { sections: [], pages: [] };
+    }
+
+    const entries = await fs.readdir(pagesDir, { withFileTypes: true });
+    const sections = [];
+    const pages = [];
+
+    for (const entry of entries.filter((item) =>
+        item.isDirectory() && item.name.toLowerCase() !== ARTICLES_DIRECTORY_NAME
+    ).sort((a, b) => a.name.localeCompare(b.name))) {
+        const items = await getMenuEntries(path.join(pagesDir, entry.name), pagesDir);
+        sections.push({ name: entry.name, items });
+    }
+
+    for (const entry of entries.filter((item) =>
+        item.isFile()
+        && path.extname(item.name).toLowerCase() === '.md'
+        && path.basename(item.name, path.extname(item.name)).toLowerCase() !== 'index'
+    ).sort((a, b) => a.name.localeCompare(b.name))) {
+        const page = await getMenuPage(
+            path.join(pagesDir, entry.name),
+            pagesDir,
+            path.basename(entry.name, path.extname(entry.name))
+        );
+        if (!page.draft) {
+            pages.push({
+                name: path.basename(entry.name, path.extname(entry.name)),
+                kind: 'page',
+                label: page.label,
+                href: page.href,
+                children: [],
+            });
+        }
+    }
+
+    return { sections, pages };
+}
+
+async function buildSidebar() {
+    const sidebarTemplate = await fs.readFile(SIDEBAR_TEMPLATE_PATH, 'utf-8');
+    const navigationSlot = /<!-- sidebar-navigation:start -->[\s\S]*?<!-- sidebar-navigation:end -->/;
+    if (!navigationSlot.test(sidebarTemplate)) {
+        throw new Error('Sidebar template is missing its generated-navigation markers.');
+    }
+
+    const pagesDir = path.join(SRC_DIR, 'pages');
+    const { sections, pages } = await getSidebarSections(pagesDir);
+    const rootPages = renderMenuItems(pages);
+    const sectionNavigation = sections.map((section) => {
+        const label = getMenuLabel(section.name);
+        const icon = SECTION_ICONS[section.name] || '•';
+        const items = renderMenuItems(section.items);
+        return `<li>
+                <a aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}" aria-expanded="false"><span class="nav-icon">${escapeHtml(icon)}</span> <span class="nav-label">${escapeHtml(label)}</span></a>
+                <ul class="panel-section"><li class="panel-list"><ul class="panel-plain">${items}</ul></li></ul>
+            </li>`;
+    }).join('\n');
+    const navigation = [rootPages, sectionNavigation].filter(Boolean).join('\n');
+    const generatedSidebar = sidebarTemplate
+        .replace(navigationSlot, `<ul class="nav-main">\n${navigation}\n</ul>`);
+    const structureHash = crypto.createHash('sha256')
+        .update(JSON.stringify({ navigation, sidebarTemplate }))
+        .digest('hex')
+        .slice(0, 12);
+    const previousSidebarPath = path.join(BUILD_DIR, 'components', 'sidebar.html');
+
+    if (await fs.pathExists(previousSidebarPath)) {
+        const previousSidebar = await fs.readFile(previousSidebarPath, 'utf-8');
+        const previousHash = previousSidebar.match(/<!-- sidebar-structure-hash: ([a-f0-9]+) -->/);
+        if (previousHash && previousHash[1] === structureHash) {
+            console.log('Sidebar structure unchanged; reusing generated sidebar.');
+            return previousSidebar;
+        }
+    }
+
+    console.log('Sidebar structure changed; regenerating sidebar.');
+    return generatedSidebar.replace(
+        '<aside id="sidebar">',
+        `<!-- sidebar-structure-hash: ${structureHash} -->\n<aside id="sidebar">`
+    );
+}
+
 async function processPages() {
     console.log('Processing pages...');
     const pagesDir = path.join(SRC_DIR, 'pages');
@@ -414,8 +632,10 @@ async function build() {
     console.log('Starting build...\n');
 
     try {
+        const sidebarHtml = await buildSidebar();
         await cleanBuild();
         await copyAssets();
+        await writePage(path.join(BUILD_DIR, 'components', 'sidebar.html'), sidebarHtml);
         await processPages();
         await processArticles();
 

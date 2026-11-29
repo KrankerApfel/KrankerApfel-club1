@@ -10,7 +10,16 @@ src/
 ├── components/        # Composants réutilisables (sidebar, footer, etc.)
 ├── css/              # Styles globaux
 ├── js/               # Scripts JavaScript
-├── pages/            # Pages HTML et markdown (index.md, etc.)
+├── pages/            # Groupes de menu et pages Markdown
+│   ├── groupe/       # Nom du groupe principal dans la sidebar
+│   │   ├── categorie/ # Entrée de menu
+│   │   │   ├── categorie.md
+│   │   │   ├── page-feuille.md
+│   │   │   ├── sous-categorie/ # Sous-entrée de menu
+│   │   │   │   └── sous-categorie.md
+│   │   │   └── articles/ # Pages compilées, mais absentes du menu
+│   │   │       └── article.md
+│   └── index.md
 └── template.html     # Template de base pour toutes les pages
 
 build/                # Site généré (créé par le build)
@@ -29,11 +38,13 @@ npm run build
 ```
 
 Le script de build :
-1. Nettoie le dossier `build/`
-2. Copie les assets CSS/JS
-3. Traite les pages HTML et markdown avec inclusion de composants
-4. Convertit les articles markdown en HTML (si le dossier existe)
-5. Préserve la structure de dossiers des articles
+1. Compare l'arborescence du menu avec son hash précédent et ne régénère la sidebar qu'en cas de changement
+2. Nettoie le dossier `build/`
+3. Copie les assets CSS/JS
+4. Écrit la sidebar générée depuis les groupes et les fichiers Markdown
+5. Convertit les pages Markdown en HTML en conservant leurs chemins
+
+Chaque sous-dossier direct de `src/pages/` est un groupe principal du menu. Tous les dossiers en dessous deviennent des entrées : si le dossier contient un `.md` de même nom, l'entrée ouvre cette page HTML ; sinon, elle est affichée sans lien. Les libellés sont générés à partir des noms de dossiers et de fichiers, sans table de correspondance. Chaque `.md` qui n'est pas sous un dossier `articles` est aussi une page du menu, sauf le `.md` homonyme déjà représenté par son dossier. Le dossier `articles` et son contenu sont compilés, mais exclus du menu. `index.md` à la racine reste accessible par le logo.
 
 ## Watch mode (build à la volée)
 
