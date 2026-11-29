@@ -16,6 +16,15 @@ title: "Bibliothèque"
     </tr>
   </thead>
   <tbody>
+   <tr>
+      <td><em>Le Sorceleur : Le Dernier Voeu (Tome I)</em></td>
+      <td>Andrzej Sapkowski</td>
+      <td>Dark Fantasy</td>
+      <td>J'ai toujours aimé le lore de The Witcher, alors j'ai voulu lire les livres. Pour l'instant, ça ne me plaît pas vraiment.</td>
+      <td>aucun</td>
+      <td>En cours</td>
+      <td><time datetime="2026-11-25">25.11.2026</time></td>
+    </tr>
     <tr>
       <td><a href="https://www.epistolads.net/book/data/1026"><em>Le Sildaros</em></a></td>
       <td>Mr. Oriendo</td>

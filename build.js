@@ -405,6 +405,10 @@ async function getMenuEntries(directory, pagesDir, skipPageName = null, entries 
                 entry.name
             )
             : null;
+        if (page && page.draft) {
+            continue;
+        }
+
         const children = await getMenuEntries(
             childDirectory,
             pagesDir,

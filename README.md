@@ -112,6 +112,7 @@ Si ces marqueurs sont absents, le build échoue.
 - chaque sous-dossier direct de `src/pages/` devient une section principale ;
 - les dossiers sont affichés sous forme de panneaux ;
 - un dossier ayant un fichier `.md` portant exactement le même nom ouvre cette page ;
+- si cette page d'entrée est en brouillon, le dossier et ses sous-entrées sont omis de la sidebar ;
 - un dossier sans fichier correspondant conserve un libellé non cliquable ;
 - les autres fichiers `.md` du dossier sont ajoutés comme entrées ;
 - les fichiers racines de `src/pages/` deviennent des pages principales, sauf `index.md` ;

@@ -1,6 +1,5 @@
 ---
 title: "Le Sildaros - log de lecture"
-draft: true
 ---
 
 # Le Sildaros, par Mr. Oriendo.
