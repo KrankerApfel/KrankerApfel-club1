@@ -1,5 +1,5 @@
 ---
-title: "La Valse des Dagues - Langues construites"
+title: "Langues construites"
 ---
 
 # Langues construites

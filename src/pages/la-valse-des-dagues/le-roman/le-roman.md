@@ -1,5 +1,5 @@
 ---
-title: "La Valse des Dagues - Roman"
+title: "Le roman"
 ---
 
 # Le roman

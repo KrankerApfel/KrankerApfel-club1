@@ -1,5 +1,5 @@
 ---
-title: "La Valse des Dagues - Abjad Valoron"
+title: "Abjad Valoron"
 ---
 
 # Abjad Valoron

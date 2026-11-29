@@ -1,5 +1,5 @@
 ---
-title: "La Valse des Dagues - Système de jeu"
+title: "Système de jeu"
 ---
 
 # Système de jeu

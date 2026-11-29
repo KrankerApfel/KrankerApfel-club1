@@ -1,5 +1,5 @@
 ---
-title: "La Valse des Dagues - Le jeu de rôles"
+title: "Le jeu de rôles"
 ---
 
 # Jeu de rôles

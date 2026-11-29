@@ -1,5 +1,5 @@
 ---
-title: "La Valse des Dagues - Nibel'qin"
+title: "Nibel'qin"
 template: conlang_template.html
 conlang:
   name: "Nibel'qin"

@@ -1,3 +1,7 @@
+---
+title: "Quoi de neuf ?"
+---
+
 # Quoi de neuf ?
 
 - *28.11.26*

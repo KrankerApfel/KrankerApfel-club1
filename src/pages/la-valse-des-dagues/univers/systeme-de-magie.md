@@ -1,5 +1,5 @@
 ---
-title: "La Valse des Dagues - Système de magie"
+title: "Système de magie"
 ---
 
 # Système de magie

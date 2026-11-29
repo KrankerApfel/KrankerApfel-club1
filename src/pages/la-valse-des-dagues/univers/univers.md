@@ -1,5 +1,5 @@
 ---
-title: "La Valse des Dagues - Univers"
+title: "Univers"
 ---
 
 # La Valse des Dagues : l'univers

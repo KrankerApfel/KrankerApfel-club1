@@ -1,5 +1,5 @@
 ---
-title: "La Valse des Dagues - Abjad Cérémonial"
+title: "Abjad Cérémonial"
 ---
 
 # Abjad Cérémonial
