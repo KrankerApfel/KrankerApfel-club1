@@ -299,10 +299,10 @@ async function applyTemplate(contentHtml, outputPath, frontmatter = {}) {
 
     let html = template.split('{{content}}').join(contentHtml);
 
-    if (frontmatter.title) {
+    if (typeof frontmatter.title === 'string' && frontmatter.title.trim()) {
         html = html.replace(
             /<title>[\s\S]*?<\/title>/,
-            `<title>${frontmatter.title} - KrankerApfel</title>`
+            () => `<title>${escapeHtml(frontmatter.title)}</title>`
         );
     }
 
@@ -330,12 +330,7 @@ async function processMarkdownFile(filePath, outputPath) {
     return { skipped: false, data };
 }
 
-const SECTION_ICONS = {
-    hongrois: '🌏︎',
-    'la-valse-des-dagues': '🗡',
-    lavieenmoinsnulle: '❤',
-    lectures: '🕮',
-};
+const SECTION_ICONS = ['🌏︎', '🗡', '❤', '🕮'];
 
 function humanizeMenuName(name) {
     return name
@@ -355,9 +350,16 @@ async function getMenuPage(markdownPath, pagesDir, labelName) {
         pagesDir,
         markdownPath.slice(0, -extension.length)
     ).split(path.sep).join('/');
+    const title = typeof data.title === 'string' && data.title.trim()
+        ? data.title
+        : null;
+
+    if (data.draft !== true && !title) {
+        throw new Error(`Menu page "${markdownPath}" must define a non-empty title in its frontmatter.`);
+    }
 
     return {
-        label: getMenuLabel(labelName),
+        label: data.draft === true ? getMenuLabel(labelName) : title,
         href: data.draft === true ? null : `pages/${relativePagePath}.html`,
         draft: data.draft === true,
     };
@@ -505,9 +507,9 @@ async function buildSidebar() {
     const pagesDir = path.join(SRC_DIR, 'pages');
     const { sections, pages } = await getSidebarSections(pagesDir);
     const rootPages = renderMenuItems(pages);
-    const sectionNavigation = sections.map((section) => {
+    const sectionNavigation = sections.map((section, index) => {
         const label = getMenuLabel(section.name);
-        const icon = SECTION_ICONS[section.name] || '•';
+        const icon = SECTION_ICONS[index] || '•';
         const items = renderMenuItems(section.items);
         return `<li>
                 <a aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}" aria-expanded="false"><span class="nav-icon">${escapeHtml(icon)}</span> <span class="nav-label">${escapeHtml(label)}</span></a>

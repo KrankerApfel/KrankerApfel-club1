@@ -44,7 +44,7 @@ Le script de build :
 4. Écrit la sidebar générée depuis les groupes et les fichiers Markdown
 5. Convertit les pages Markdown en HTML en conservant leurs chemins
 
-Chaque sous-dossier direct de `src/pages/` est un groupe principal du menu. Tous les dossiers en dessous deviennent des entrées : si le dossier contient un `.md` de même nom, l'entrée ouvre cette page HTML ; sinon, elle est affichée sans lien. Les libellés sont générés à partir des noms de dossiers et de fichiers, sans table de correspondance. Chaque `.md` qui n'est pas sous un dossier `articles` est aussi une page du menu, sauf le `.md` homonyme déjà représenté par son dossier. Le dossier `articles` et son contenu sont compilés, mais exclus du menu. `index.md` à la racine reste accessible par le logo.
+Chaque sous-dossier direct de `src/pages/` est un groupe principal du menu. Tous les dossiers en dessous deviennent des entrées : si le dossier contient un `.md` de même nom, l'entrée ouvre cette page HTML ; sinon, elle est affichée sans lien. Le libellé d'une entrée cliquable vient du champ `title` du frontmatter de son `.md` ; ce champ est obligatoire pour les pages du menu. Les entrées sans lien utilisent le nom du dossier. Chaque `.md` qui n'est pas sous un dossier `articles` est aussi une page du menu, sauf le `.md` homonyme déjà représenté par son dossier. Le dossier `articles` et son contenu sont compilés, mais exclus du menu. `index.md` à la racine reste accessible par le logo.
 
 ## Watch mode (build à la volée)
 

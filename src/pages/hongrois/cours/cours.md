@@ -1,5 +1,5 @@
 ---
-title: "Magyar nyelvórák"
+title: "Leçons"
 ---
 
 # 1. lecke : Lecture et prononciation
