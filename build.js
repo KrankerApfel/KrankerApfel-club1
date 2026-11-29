@@ -144,16 +144,21 @@ async function loadComponent(name) {
     return `<!-- Component ${name} not found -->`;
 }
 
-async function processVariables(html) {
+async function processVariables(html, articleCount) {
     const variableRegex = /{{(\w+)}}/g;
     const matches = [...html.matchAll(variableRegex)];
 
     for (const match of matches) {
+        if (match[1] === 'articleCount') {
+            continue;
+        }
+
         const componentContent = await loadComponent(match[1]);
         html = html.replace(match[0], componentContent);
     }
 
-    return html;
+    const label = articleCount === 1 ? 'article' : 'articles';
+    return html.replaceAll('{{articleCount}}', `${articleCount} ${label}`);
 }
 
 function fixAssetPaths(html, outputPath, assetVersions) {
@@ -291,7 +296,7 @@ function renderConlangTemplate(template, contentHtml, metadata) {
     };
 }
 
-async function applyTemplate(contentHtml, outputPath, assetVersions, frontmatter = {}) {
+async function applyTemplate(contentHtml, outputPath, assetVersions, frontmatter = {}, articleCount = 0) {
     const templatePath = frontmatter.template === 'conlang_template.html'
         ? path.join(SRC_DIR, frontmatter.template)
         : TEMPLATE_PATH;
@@ -316,7 +321,7 @@ async function applyTemplate(contentHtml, outputPath, assetVersions, frontmatter
         );
     }
 
-    html = await processVariables(html);
+    html = await processVariables(html, articleCount);
     html = fixAssetPaths(html, outputPath, assetVersions);
     return html;
 }
@@ -326,7 +331,7 @@ async function writePage(outputPath, html) {
     await fs.writeFile(outputPath, html);
 }
 
-async function processMarkdownFile(filePath, outputPath, assetVersions) {
+async function processMarkdownFile(filePath, outputPath, assetVersions, articleCount) {
     const fileContent = await fs.readFile(filePath, 'utf-8');
     const { data, content } = matter(fileContent);
 
@@ -335,7 +340,7 @@ async function processMarkdownFile(filePath, outputPath, assetVersions) {
     }
 
     const htmlContent = marked.parse(content);
-    const html = await applyTemplate(htmlContent, outputPath, assetVersions, data);
+    const html = await applyTemplate(htmlContent, outputPath, assetVersions, data, articleCount);
     await writePage(outputPath, html);
     return { skipped: false, data };
 }
@@ -551,7 +556,36 @@ async function buildSidebar() {
     );
 }
 
-async function processPages(assetVersions) {
+async function countPublishedMarkdownFiles(directories) {
+    let count = 0;
+
+    async function countDirectory(directory) {
+        if (!(await fs.pathExists(directory))) {
+            return;
+        }
+
+        const entries = await fs.readdir(directory, { withFileTypes: true });
+        for (const entry of entries) {
+            const filePath = path.join(directory, entry.name);
+            if (entry.isDirectory()) {
+                await countDirectory(filePath);
+            } else if (entry.isFile() && path.extname(entry.name).toLowerCase() === '.md') {
+                const { data } = matter(await fs.readFile(filePath, 'utf-8'));
+                if (data.draft !== true) {
+                    count += 1;
+                }
+            }
+        }
+    }
+
+    for (const directory of directories) {
+        await countDirectory(directory);
+    }
+
+    return count;
+}
+
+async function processPages(assetVersions, articleCount) {
     console.log('Processing pages...');
     const pagesDir = path.join(SRC_DIR, 'pages');
     const buildPagesDir = path.join(BUILD_DIR, 'pages');
@@ -585,11 +619,11 @@ async function processPages(assetVersions) {
             if (ext === '.html') {
                 const pageContent = await fs.readFile(pagePath, 'utf-8');
                 const content = extractHtmlBody(pageContent);
-                const html = await applyTemplate(content, outputPath, assetVersions);
+                const html = await applyTemplate(content, outputPath, assetVersions, {}, articleCount);
                 await writePage(outputPath, html);
                 console.log(`  ${relativeOutputPath}`);
             } else if (ext === '.md') {
-                const result = await processMarkdownFile(pagePath, outputPath, assetVersions);
+                const result = await processMarkdownFile(pagePath, outputPath, assetVersions, articleCount);
                 if (result.skipped) {
                     console.log(`  skip ${relativeOutputPath} (draft)`);
                 } else {
@@ -602,7 +636,7 @@ async function processPages(assetVersions) {
     await processDir(pagesDir);
 }
 
-async function processArticles(assetVersions) {
+async function processArticles(assetVersions, articleCount) {
     console.log('Processing markdown articles...');
     const articlesDir = path.join(SRC_DIR, 'articles');
 
@@ -625,7 +659,7 @@ async function processArticles(assetVersions) {
             } else if (path.extname(entry).toLowerCase() === '.md') {
                 const outputFile = entry.replace(/\.md$/i, '.html');
                 const outputPath = path.join(buildPagesDir, relativePath, outputFile);
-                const result = await processMarkdownFile(fullPath, outputPath, assetVersions);
+                const result = await processMarkdownFile(fullPath, outputPath, assetVersions, articleCount);
                 const relOut = path.join(relativePath, outputFile);
 
                 if (result.skipped) {
@@ -645,12 +679,17 @@ async function build() {
 
     try {
         const assetVersions = await getAssetVersions();
+        const articleCount = await countPublishedMarkdownFiles([
+            path.join(SRC_DIR, 'pages'),
+            path.join(SRC_DIR, 'articles'),
+        ]);
+        console.log(`Counting published articles: ${articleCount}`);
         const sidebarHtml = await buildSidebar();
         await cleanBuild();
         await copyAssets();
         await writePage(path.join(BUILD_DIR, 'components', 'sidebar.html'), sidebarHtml);
-        await processPages(assetVersions);
-        await processArticles(assetVersions);
+        await processPages(assetVersions, articleCount);
+        await processArticles(assetVersions, articleCount);
 
         console.log('\nBuild completed successfully!');
         console.log(`Output directory: ${BUILD_DIR}`);

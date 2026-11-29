@@ -1,28 +1,35 @@
-# KrankerApfel - Blog Statique
+# KrankerApfel - Blog statique
 
-Système de build pour blog statique avec conversion markdown et inclusion de composants.
+Générateur de site statique en Node.js : les pages écrites en Markdown ou HTML sont converties dans `build/`, avec une barre latérale générée automatiquement et des composants réutilisables.
 
 ## Structure du projet
 
-```
+```text
 src/
-├── articles/          # Articles en markdown avec frontmatter YAML (optionnel)
-├── components/        # Composants réutilisables (sidebar, footer, etc.)
-├── css/              # Styles globaux
-├── js/               # Scripts JavaScript
-├── pages/            # Groupes de menu et pages Markdown
-│   ├── groupe/       # Nom du groupe principal dans la sidebar
-│   │   ├── categorie/ # Entrée de menu
+├── components/
+│   ├── sidebar.html     # Structure de la sidebar
+│   └── footer.html      # Composant de pied de page
+├── css/
+├── js/
+├── fonts/
+├── img/
+├── pages/
+│   ├── index.md         # Racine du site : build/index.html
+│   ├── groupe/
+│   │   ├── categorie/
 │   │   │   ├── categorie.md
 │   │   │   ├── page-feuille.md
-│   │   │   ├── sous-categorie/ # Sous-entrée de menu
-│   │   │   │   └── sous-categorie.md
-│   │   │   └── articles/ # Pages compilées, mais absentes du menu
+│   │   │   └── articles/
 │   │   │       └── article.md
-│   └── index.md
-└── template.html     # Template de base pour toutes les pages
+│   │   └── autre-page.md
+│   └── autre-groupe/
+├── conlang_template.html
+├── template.html         # Template HTML principal
+└── favicon.png           # Facultatif
 
-build/                # Site généré (créé par le build)
+build/                    # Site généré
+build.js
+package.json
 ```
 
 ## Installation
@@ -31,34 +38,108 @@ build/                # Site généré (créé par le build)
 npm install
 ```
 
-## Build
+## Compilation
 
 ```bash
 npm run build
 ```
 
-Le script de build :
-1. Compare l'arborescence du menu avec son hash précédent et ne régénère la sidebar qu'en cas de changement
-2. Nettoie le dossier `build/`
-3. Copie les assets CSS/JS
-4. Écrit la sidebar générée depuis les groupes et les fichiers Markdown
-5. Convertit les pages Markdown en HTML en conservant leurs chemins
+Le build :
 
-Chaque sous-dossier direct de `src/pages/` est un groupe principal du menu. Tous les dossiers en dessous deviennent des entrées : si le dossier contient un `.md` de même nom, l'entrée ouvre cette page HTML ; sinon, elle est affichée sans lien. Le libellé d'une entrée cliquable vient du champ `title` du frontmatter de son `.md` ; ce champ est obligatoire pour les pages du menu. Les entrées sans lien utilisent le nom du dossier. Chaque `.md` qui n'est pas sous un dossier `articles` est aussi une page du menu, sauf le `.md` homonyme déjà représenté par son dossier. Le dossier `articles` et son contenu sont compilés, mais exclus du menu. `index.md` à la racine reste accessible par le logo.
+1. calcule les empreintes SHA-256 des CSS et scripts principaux pour ajouter une version de cache ;
+2. génère la navigation depuis `src/pages/` ;
+3. nettoie complètement `build/` ;
+4. copie les dossiers `css/`, `js/`, `fonts/` et `img/`, ainsi que `favicon.png` s'il existe ;
+5. minifie les fichiers JavaScript avec Terser ;
+6. génère les pages Markdown et HTML sous `build/pages/` ;
+7. traite également les articles situés directement dans `src/articles/`, lorsqu'il existe ;
+8. compte les fichiers Markdown publiés sous `src/pages/` et `src/articles/` pour le footer, en excluant les brouillons (`draft: true`).
 
-## Watch mode (build à la volée)
+Les scripts sont également nettoyés avant copie, et les ressources principales sont référencées dans les pages avec leur empreinte de contenu sous forme de paramètre `?v=`.
+
+## Mode watch
 
 ```bash
 npm run watch
 ```
 
-Le mode watch surveille le dossier `src/` et rebuild automatiquement à chaque changement de fichier. Idéal pendant le développement.
+Chokidar surveille `src/` et relance automatiquement un build complet lors d'un ajout, d'une modification ou d'une suppression.
 
-## Template et variables
+## Organisation des pages
 
-Le template `src/template.html` utilise des variables `{{nom}}` pour inclure des composants :
+Tout fichier `.md` ou `.html` sous `src/pages/` est compilé en conservant son arborescence.
+
+- `src/pages/index.md` devient `build/index.html`.
+- Les autres pages sont placées sous `build/pages/` :
+  `src/pages/hongrois/cours/cours.md` devient
+  `build/pages/hongrois/cours/cours.html`.
+- Pour un fichier HTML, seul le contenu situé entre ses balises `<body>` est inséré dans le template.
+- Pour un fichier Markdown, son contenu est converti avec Marked.
+
+Le dossier `src/articles/` est facultatif. S'il existe, ses fichiers Markdown sont également compilés sous `build/pages/`, en conservant leur arborescence interne.
+
+## Frontmatter
+
+Les fichiers Markdown peuvent contenir un frontmatter YAML :
+
+```yaml
+---
+title: "Titre de la page"
+draft: false
+---
+```
+
+- `title` : remplace la balise `<title>` du HTML et sert de libellé dans la sidebar pour les pages du menu.
+- `draft: true` : exclut la page du build et de la sidebar.
+- `template` : permet de sélectionner un template alternatif, par exemple `conlang_template.html`.
+
+Pour les dossiers de menu, le frontmatter `title` est obligatoire sur un fichier Markdown publiquement accessible utilisé comme page d'entrée. Une page en brouillon peut être sans titre.
+
+`last-update` n'est actuellement pas interprété par `build.js`.
+
+## Barre latérale et règles du menu
+
+La sidebar est générée dans `src/components/sidebar.html` à l'emplacement suivant :
 
 ```html
+<!-- sidebar-navigation:start --><!-- sidebar-navigation:end -->
+```
+
+Si ces marqueurs sont absents, le build échoue.
+
+À chaque build, le script construit une structure numérotée :
+
+- chaque sous-dossier direct de `src/pages/` devient une section principale ;
+- les dossiers sont affichés sous forme de panneaux ;
+- un dossier ayant un fichier `.md` portant exactement le même nom ouvre cette page ;
+- un dossier sans fichier correspondant conserve un libellé non cliquable ;
+- les autres fichiers `.md` du dossier sont ajoutés comme entrées ;
+- les fichiers racines de `src/pages/` deviennent des pages principales, sauf `index.md` ;
+- tout dossier nommé `articles`, à n'importe quel niveau, est compilé mais exclu de la navigation.
+
+Les libellés viennent du frontmatter `title`. Si un dossier n'a pas de page correspondante, son nom de dossier est humanisé. Les sections principales utilisent les icônes configurées dans `build.js`.
+
+Avant de régénérer la sidebar, le build calcule un hash de sa structure. Si cette structure et le template n'ont pas changé, la version précédente est conservée.
+
+Le script `src/js/sidebar.js` :
+
+- adapte les liens de la sidebar au chemin réel du site ;
+- met en évidence la page active ;
+- ouvre automatiquement le panneau contenant la page active ;
+- gère l'ouverture et la fermeture des panneaux ;
+- replie automatiquement la sidebar au survol sur les appareils compatibles.
+
+## Templates et composants
+
+Le template `src/template.html` reçoit le contenu via `{{content}}` :
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Titre par défaut</title>
+</head>
+<body>
 {{sidebar}}
 
 <main>
@@ -68,39 +149,56 @@ Le template `src/template.html` utilise des variables `{{nom}}` pour inclure des
 </main>
 
 {{footer}}
+</body>
+</html>
 ```
 
-Les variables sont remplacées par le contenu de `src/components/nom.html`.
+Toute variable de forme `{{nom}}` charge `src/components/nom.html`. La sidebar générée est prioritaire pour `{{sidebar}}`.
+La variable `{{articleCount}}` affiche le nombre total de fichiers Markdown publiés.
 
-## Frontmatter des articles
+Le titre du frontmatter remplace automatiquement le titre par défaut du template.
 
-Les fichiers markdown peuvent inclure un frontmatter YAML optionnel :
+## Template des langues construites
+
+Une page peut utiliser `src/conlang_template.html` avec :
 
 ```yaml
 ---
-title: "Titre de l'article"
-last-update: "2026-06-23"
-draft: false
+title: "Nibel'qin"
+template: conlang_template.html
+conlang:
+  name: "Nibel'qin"
+  infobox:
+    - ["Famille", "Créée"]
+  phonology:
+    consonants:
+      title: "Consonnes"
+      rowHeading: "Mode"
+      columns: ["Bilabiale", "Alvéolaire"]
+      rows:
+        - label: "Nasale"
+          cells: ["m", "n"]
+    vowels:
+      title: "Voyelles"
+      description: "Trapèze vocalique"
+      points:
+        - label: "i"
+          x: 10
+          y: 7.14
 ---
 ```
 
-- `title` : Titre de l'article (utilisé pour la balise `<title>`)
-- `last-update` : Date de dernière mise à jour
-- `draft` : Si `true`, l'article est ignoré au build
+Le Markdown doit contenir le marqueur `<!-- CONLANG_PHONOLOGY_TABLES -->` à l'emplacement où les tableaux phonologiques doivent être insérés. Il doit aussi fournir un titre de niveau 4 exactement nommé `Romanisation`, suivi de deux tableaux Markdown consécutifs. Le build les transforme en contenu structuré et transforme les phonèmes en liens audio.
 
-## Pages dans src/pages
+## Sortie générée
 
-Les fichiers dans `src/pages/` peuvent être :
-- `.html` : Le contenu entre `<body>` est extrait et inséré dans `{{content}}`
-- `.md` : Converti en HTML et inséré dans `{{content}}` (déjà enveloppé dans `<main><article>` dans le template)
+Le dossier `build/` est entièrement recréé à chaque build. Ne modifiez pas directement son contenu : les fichiers générés sont écrasés par `npm run build`.
 
-Le dossier `src/articles/` est optionnel. S'il n'existe pas, le build continue sans erreur.
+## Idées
 
-# Idées
-
-- [] Un dragon de compagnie que l'on peut patpat ou à qui on peux donner des offrandes
+- [] Un dragon de compagnie que l'on peut patpat ou à qui on peut donner des offrandes
 - [] Console
-    * [] Outils pour mes conlangs (conjugate, declinate, phonoderivate, dico, etc...)
-    * [] Outils pour le hongrois (coloration syntaxique, découpage, etc...)
-    * [] Naviguer sur le site (cd comme sur Rune)
-    * [] Cmd pour intéragir avec le dragon
+  - [] Outils pour les conlangs (conjugaison, déclinaison, dérivation phonétique, dictionnaire, etc.)
+  - [] Outils pour le hongrois (coloration syntaxique, découpage, etc.)
+  - [] Navigation sur le site avec une interface semblable à une console
+  - [] Commandes pour interagir avec le dragon

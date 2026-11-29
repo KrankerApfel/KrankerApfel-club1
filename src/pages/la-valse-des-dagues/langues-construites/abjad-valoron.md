@@ -1,5 +1,6 @@
 ---
 title: "Abjad Valoron"
+draft: true
 ---
 
 # Abjad Valoron

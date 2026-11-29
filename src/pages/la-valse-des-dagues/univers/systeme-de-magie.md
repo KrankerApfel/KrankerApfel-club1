@@ -1,5 +1,6 @@
 ---
 title: "Système de magie"
+draft: true
 ---
 
 # Système de magie

@@ -1,5 +1,6 @@
 ---
 title: "Abjad Cérémonial"
+draft: true
 ---
 
 # Abjad Cérémonial

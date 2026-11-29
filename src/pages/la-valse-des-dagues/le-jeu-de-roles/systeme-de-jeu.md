@@ -1,5 +1,6 @@
 ---
 title: "Système de jeu"
+draft: true
 ---
 
 # Système de jeu

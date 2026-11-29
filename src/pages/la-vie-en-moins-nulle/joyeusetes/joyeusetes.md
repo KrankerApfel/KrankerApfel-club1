@@ -1,5 +1,6 @@
 ---
 title: "Joyeusetés"
+draft: true
 ---
 
 # Joyeusetés
