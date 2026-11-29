@@ -149,6 +149,12 @@ body.sidebar-closed #sidebar nav {
     width: 67px;
 }
 
+#sidebar nav {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
 nav {
     display: block;
     width: 250px; 
@@ -211,7 +217,8 @@ body.sidebar-closed .blog-subtitle {
     width: 220px;
 }
 
-body.sidebar-closed .nav-main > li > a .nav-label {
+body.sidebar-closed .nav-main > li > a .nav-label, 
+body.sidebar-closed .sidebar-closed-hidden {
     display: none;
 }
 
@@ -630,4 +637,13 @@ hr {
 
 .stat-item {
     font-variant-numeric: tabular-nums;
+}
+
+.wring-petitternet {
+    box-sizing: border-box;
+    margin-top: auto;
+    text-align: center;
+    vertical-align: middle;
+    font-family: var(--font-mono);
+    width: 100%;
 }

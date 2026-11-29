@@ -50,14 +50,24 @@ const PHONEME_AUDIO_FILES = {
     'a:': 'Open front unrounded vowel.ogg',
     'ã': 'Open back unrounded nasal vowel.ogg',
 };
-const STYLE_VERSION = crypto.createHash('sha256')
-    .update(fs.readFileSync(path.join(SRC_DIR, 'css', 'style.css')))
-    .digest('hex')
-    .slice(0, 8);
-const SCRIPT_VERSION = crypto.createHash('sha256')
-    .update(fs.readFileSync(path.join(SRC_DIR, 'js', 'sidebar.js')))
-    .digest('hex')
-    .slice(0, 8);
+async function getAssetVersion(filePath) {
+    const content = await fs.readFile(filePath);
+    return crypto.createHash('sha256')
+        .update(content)
+        .digest('hex')
+        .slice(0, 8);
+}
+
+async function getAssetVersions() {
+    const [style, sidebarScript, phonemeAudioScript] = await Promise.all([
+        getAssetVersion(path.join(SRC_DIR, 'css', 'style.css')),
+        getAssetVersion(path.join(SRC_DIR, 'js', 'sidebar.js')),
+        getAssetVersion(path.join(SRC_DIR, 'js', 'phoneme-audio.js')),
+    ]);
+
+    return { style, sidebarScript, phonemeAudioScript };
+}
+
 async function cleanBuild() {
     console.log('Cleaning build directory...');
     if (await fs.pathExists(BUILD_DIR)) {
@@ -146,14 +156,14 @@ async function processVariables(html) {
     return html;
 }
 
-function fixAssetPaths(html, outputPath) {
+function fixAssetPaths(html, outputPath, assetVersions) {
     const prefix = path.relative(path.dirname(outputPath), BUILD_DIR).split(path.sep).join('/');
     const assetRoot = prefix ? `${prefix}/` : '';
 
     return html
-        .replace(/href="\.\/css\/style\.css"/g, `href="${assetRoot}css/style.css?v=${STYLE_VERSION}"`)
-        .replace(/src="\.\/js\/sidebar\.js"/g, `src="${assetRoot}js/sidebar.js?v=${SCRIPT_VERSION}"`)
-        .replace(/src="\.\/js\/phoneme-audio\.js"/g, `src="${assetRoot}js/phoneme-audio.js"`)
+        .replace(/href="\.\/css\/style\.css"/g, `href="${assetRoot}css/style.css?v=${assetVersions.style}"`)
+        .replace(/src="\.\/js\/sidebar\.js"/g, `src="${assetRoot}js/sidebar.js?v=${assetVersions.sidebarScript}"`)
+        .replace(/src="\.\/js\/phoneme-audio\.js"/g, `src="${assetRoot}js/phoneme-audio.js?v=${assetVersions.phonemeAudioScript}"`)
         .replace(/href="favicon\.png"/g, `href="${assetRoot}favicon.png"`);
 }
 
@@ -281,7 +291,7 @@ function renderConlangTemplate(template, contentHtml, metadata) {
     };
 }
 
-async function applyTemplate(contentHtml, outputPath, frontmatter = {}) {
+async function applyTemplate(contentHtml, outputPath, assetVersions, frontmatter = {}) {
     const templatePath = frontmatter.template === 'conlang_template.html'
         ? path.join(SRC_DIR, frontmatter.template)
         : TEMPLATE_PATH;
@@ -307,7 +317,7 @@ async function applyTemplate(contentHtml, outputPath, frontmatter = {}) {
     }
 
     html = await processVariables(html);
-    html = fixAssetPaths(html, outputPath);
+    html = fixAssetPaths(html, outputPath, assetVersions);
     return html;
 }
 
@@ -316,7 +326,7 @@ async function writePage(outputPath, html) {
     await fs.writeFile(outputPath, html);
 }
 
-async function processMarkdownFile(filePath, outputPath) {
+async function processMarkdownFile(filePath, outputPath, assetVersions) {
     const fileContent = await fs.readFile(filePath, 'utf-8');
     const { data, content } = matter(fileContent);
 
@@ -325,7 +335,7 @@ async function processMarkdownFile(filePath, outputPath) {
     }
 
     const htmlContent = marked.parse(content);
-    const html = await applyTemplate(htmlContent, outputPath, data);
+    const html = await applyTemplate(htmlContent, outputPath, assetVersions, data);
     await writePage(outputPath, html);
     return { skipped: false, data };
 }
@@ -541,7 +551,7 @@ async function buildSidebar() {
     );
 }
 
-async function processPages() {
+async function processPages(assetVersions) {
     console.log('Processing pages...');
     const pagesDir = path.join(SRC_DIR, 'pages');
     const buildPagesDir = path.join(BUILD_DIR, 'pages');
@@ -575,11 +585,11 @@ async function processPages() {
             if (ext === '.html') {
                 const pageContent = await fs.readFile(pagePath, 'utf-8');
                 const content = extractHtmlBody(pageContent);
-                const html = await applyTemplate(content, outputPath);
+                const html = await applyTemplate(content, outputPath, assetVersions);
                 await writePage(outputPath, html);
                 console.log(`  ${relativeOutputPath}`);
             } else if (ext === '.md') {
-                const result = await processMarkdownFile(pagePath, outputPath);
+                const result = await processMarkdownFile(pagePath, outputPath, assetVersions);
                 if (result.skipped) {
                     console.log(`  skip ${relativeOutputPath} (draft)`);
                 } else {
@@ -592,7 +602,7 @@ async function processPages() {
     await processDir(pagesDir);
 }
 
-async function processArticles() {
+async function processArticles(assetVersions) {
     console.log('Processing markdown articles...');
     const articlesDir = path.join(SRC_DIR, 'articles');
 
@@ -615,7 +625,7 @@ async function processArticles() {
             } else if (path.extname(entry).toLowerCase() === '.md') {
                 const outputFile = entry.replace(/\.md$/i, '.html');
                 const outputPath = path.join(buildPagesDir, relativePath, outputFile);
-                const result = await processMarkdownFile(fullPath, outputPath);
+                const result = await processMarkdownFile(fullPath, outputPath, assetVersions);
                 const relOut = path.join(relativePath, outputFile);
 
                 if (result.skipped) {
@@ -634,12 +644,13 @@ async function build() {
     console.log('Starting build...\n');
 
     try {
+        const assetVersions = await getAssetVersions();
         const sidebarHtml = await buildSidebar();
         await cleanBuild();
         await copyAssets();
         await writePage(path.join(BUILD_DIR, 'components', 'sidebar.html'), sidebarHtml);
-        await processPages();
-        await processArticles();
+        await processPages(assetVersions);
+        await processArticles(assetVersions);
 
         console.log('\nBuild completed successfully!');
         console.log(`Output directory: ${BUILD_DIR}`);

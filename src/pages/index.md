@@ -4,6 +4,9 @@ title: "Quoi de neuf ?"
 
 # Quoi de neuf ?
 
+
+- *29.11.26*
+   - J'ai rejoins le [webring du petit-ternet](https://www.jirsad.fr/webring/) ! On peut s'y ballader avec les icones de navigation tout en bas de la sidebar de ce site. C'est un webring créer par Jirsad de club1.
 - *28.11.26*
    - Szia ! J'ai enfin ajouté la [leçon 2 de hongrois](pages/hongrois-cours.html). Oui, je n'ai pas écrit la leçon 1. La flemme est grande en moi.
 - *25.11.26* 
