@@ -1,12 +1,8 @@
 ---
-title: "Lectures notables"
+title: "Le Sildaros - log de lecture"
 ---
 
-# Lectures notables
-
-Ci-gît les entrées de log des lectures qui m'ont le plus marqués. Devrais-je appeler cette section llog de ce fait ? j'avais pensé à book log mais du coup ça fait blog comme web log et  ça porte à confusion.
-
-## Le Sildaros, par Mr. Oriendo.
+# Le Sildaros, par Mr. Oriendo.
  ``Samedi 14.11.26 19:30``
 
 [Le Sildaros](https://www.epistolads.net/book/data/1026) est un roman de fantasy en cours d'écriture par Mr. Oriendo. On peut le lire sur [Epistolads](https://www.epistolads.net/book/data/1026), un site de bêta-lecture communautaire qui mériterais que j'écrive un article entier dessus.
