@@ -17,7 +17,7 @@ title: "Bibliothèque"
   </thead>
   <tbody>
    <tr>
-      <td><em>Le Sorceleur : Le Dernier Voeu (Tome I)</em></td>
+      <td><em>Le Sorceleur (Tome I)</em></td>
       <td>Andrzej Sapkowski</td>
       <td>Dark Fantasy</td>
       <td>J'ai toujours aimé le lore de The Witcher, alors j'ai voulu lire les livres. Pour l'instant, ça ne me plaît pas vraiment.</td>

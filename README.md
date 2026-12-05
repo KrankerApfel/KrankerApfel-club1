@@ -189,7 +189,7 @@ conlang:
 ---
 ```
 
-Le Markdown doit contenir le marqueur `<!-- CONLANG_PHONOLOGY_TABLES -->` à l'emplacement où les tableaux phonologiques doivent être insérés. Il doit aussi fournir un titre de niveau 4 exactement nommé `Romanisation`, suivi de deux tableaux Markdown consécutifs. Le build les transforme en contenu structuré et transforme les phonèmes en liens audio.
+Le Markdown doit contenir le marqueur `<!-- CONLANG_PHONOLOGY_TABLES -->` à l'emplacement où les tableaux phonologiques doivent être insérés. Les correspondances de romanisation utilisent des composants `<grapheme-card gp="Ą" name="long alef" ipa="aː"/>` dans un conteneur `.grapheme-card-list`. Le build affiche chaque graphème, sa réalisation IPA et son nom. Les phonèmes présents dans `PHONEME_AUDIO_FILES` sont lus depuis Wikimedia Commons ; sans correspondance audio, le clic affiche `no audio found` dans la console.
 
 ## Sortie générée
 

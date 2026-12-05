@@ -12,44 +12,6 @@ const COMPONENTS_DIR = path.join(SRC_DIR, 'components');
 const TEMPLATE_PATH = path.join(SRC_DIR, 'template.html');
 const SIDEBAR_TEMPLATE_PATH = path.join(COMPONENTS_DIR, 'sidebar.html');
 const ARTICLES_DIRECTORY_NAME = 'articles';
-const PHONEME_AUDIO_FILES = {
-    'p': 'Voiceless bilabial plosive.ogg',
-    'b': 'Voiced bilabial plosive.ogg',
-    't': 'Voiceless alveolar plosive.ogg',
-    'd': 'Voiced alveolar plosive.ogg',
-    'k': 'Voiceless velar plosive.ogg',
-    'g': 'Voiced velar plosive.ogg',
-    'ħ': 'Voiceless pharyngeal fricative.ogg',
-    'f': 'Voiceless labiodental fricative.ogg',
-    'v': 'Voiced labiodental fricative.ogg',
-    's': 'Voiceless alveolar sibilant.ogg',
-    'z': 'Voiced alveolar sibilant.ogg',
-    'ʁ': 'Voiced uvular fricative.ogg',
-    'h': 'Voiceless glottal fricative.ogg',
-    't͡s': 'Voiceless alveolar sibilant affricate.oga',
-    'd͡ʒ': 'Voiced palato-alveolar affricate.ogg',
-    'ʈ͡ʂ': 'Voiceless retroflex affricate.ogg',
-    'ɖ͡ʐ': 'Voiced retroflex affricate.ogg',
-    'l': 'Alveolar lateral approximant.ogg',
-    'j': 'Palatal approximant.ogg',
-    'w': 'Voiced labio-velar approximant.ogg',
-    'ɾ': 'Alveolar tap.ogg',
-    'm': 'Bilabial nasal.ogg',
-    'n': 'Alveolar nasal.ogg',
-    'i': 'Close front unrounded vowel.ogg',
-    'i:': 'Close front unrounded vowel.ogg',
-    'y': 'Close front rounded vowel.ogg',
-    'y:': 'Close front rounded vowel.ogg',
-    'u': 'Close back rounded vowel.ogg',
-    'e': 'Close-mid front unrounded vowel.ogg',
-    'o': 'Close-mid back rounded vowel.ogg',
-    'œ': 'Open-mid front rounded vowel.ogg',
-    'œ:': 'Open-mid front rounded vowel.ogg',
-    'æ': 'Near-open front unrounded vowel.ogg',
-    'a': 'Open front unrounded vowel.ogg',
-    'a:': 'Open front unrounded vowel.ogg',
-    'ã': 'Open back unrounded nasal vowel.ogg',
-};
 async function getAssetVersion(filePath) {
     const content = await fs.readFile(filePath);
     return crypto.createHash('sha256')
@@ -190,112 +152,6 @@ function escapeHtml(value) {
     })[character]);
 }
 
-function renderPhonemeLink(phoneme) {
-    const fileName = PHONEME_AUDIO_FILES[phoneme];
-    if (!fileName) {
-        throw new Error(`No Wikimedia Commons audio mapping exists for phoneme "${phoneme}".`);
-    }
-
-    const audioUrl = `https://commons.wikimedia.org/wiki/Special:Redirect/file/${encodeURIComponent(fileName)}`;
-    const filePageUrl = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(fileName.replaceAll(' ', '_'))}`;
-    const approximation = phoneme === 'ʡᵸ'
-        ? ' Audio proche : occlusive épiglottale non aspirée.'
-        : phoneme === 'ã'
-            ? ' Audio proche : voyelle nasale postérieure ouverte.'
-            : '';
-
-    return `<a class="phoneme-audio" href="${escapeHtml(filePageUrl)}" data-phoneme-audio="${escapeHtml(audioUrl)}" aria-label="Écouter ${escapeHtml(phoneme)}.${approximation}" title="Écouter ${escapeHtml(phoneme)}${approximation}">${escapeHtml(phoneme)}</a>`;
-}
-
-function renderPhonemeList(value) {
-    return String(value ?? '')
-        .split(/\s*,\s*/)
-        .filter(Boolean)
-        .map(renderPhonemeLink)
-        .join(', ');
-}
-
-function renderConlangMatrix(template, matrix) {
-    const headers = matrix.columns
-        .map((column) => `<th scope="col">${escapeHtml(column)}</th>`)
-        .join('');
-    const rows = matrix.rows.map((row) => {
-        const cells = row.cells
-            .map((cell) => `<td>${renderPhonemeList(cell)}</td>`)
-            .join('');
-        return `<tr><th scope="row">${escapeHtml(row.label)}</th>${cells}</tr>`;
-    }).join('');
-
-    return template
-        .split('{{matrixTitle}}').join(escapeHtml(matrix.title))
-        .split('{{rowHeading}}').join(escapeHtml(matrix.rowHeading))
-        .split('{{columnHeadings}}').join(headers)
-        .split('{{matrixRows}}').join(rows);
-}
-
-function renderVowelChart(template, chart) {
-    const points = chart.points.map((point) =>
-        `<span class="vowel-chart-point" style="left:${escapeHtml(point.x)}%;top:${escapeHtml(point.y)}%">${renderPhonemeList(point.label)}</span>`
-    ).join('\n');
-
-    return template
-        .split('{{chartTitle}}').join(escapeHtml(chart.title))
-        .split('{{chartDescription}}').join(escapeHtml(chart.description))
-        .split('{{vowelChartPoints}}').join(points);
-}
-
-function renderConlangTemplate(template, contentHtml, metadata) {
-    const matrixTemplateMatch = template.match(
-        /<template id="conlang-matrix-template">([\s\S]*?)<\/template>/i
-    );
-
-    if (!matrixTemplateMatch) {
-        throw new Error('The conlang template is missing its phonology matrix template.');
-    }
-    const vowelChartTemplateMatch = template.match(
-        /<template id="conlang-vowel-chart-template">([\s\S]*?)<\/template>/i
-    );
-
-    if (!vowelChartTemplateMatch) {
-        throw new Error('The conlang template is missing its vowel chart template.');
-    }
-
-    const matrixTemplate = matrixTemplateMatch[1];
-    const infoRows = metadata.infobox.map(([label, value]) =>
-        `<tr><th scope="row">${escapeHtml(label)}</th><td>${escapeHtml(value)}</td></tr>`
-    ).join('');
-    const consonantTable = renderConlangMatrix(matrixTemplate, metadata.phonology.consonants);
-    const vowelChart = renderVowelChart(
-        vowelChartTemplateMatch[1],
-        metadata.phonology.vowels
-    );
-    const phonologyContent = `<div class="conlang-phonology-inventories">\n${consonantTable}\n${vowelChart}\n</div>`;
-
-    if (!contentHtml.includes('<!-- CONLANG_PHONOLOGY_TABLES -->')) {
-        throw new Error('The conlang Markdown page is missing its phonology table marker.');
-    }
-
-    const romanizationTablesMatch = contentHtml.match(
-        /(<h4>Romanisation<\/h4>\s*<p>[\s\S]*?<\/p>\s*)<table>([\s\S]*?)<\/table>\s*<table>([\s\S]*?)<\/table>/i
-    );
-    if (!romanizationTablesMatch) {
-        throw new Error('The conlang Markdown page is missing its two romanization tables.');
-    }
-
-    const romanizationTables = `${romanizationTablesMatch[1]}<div class="conlang-romanization-tables"><table>${romanizationTablesMatch[2]}</table><table>${romanizationTablesMatch[3]}</table></div>`;
-
-    return {
-        template: template
-            .replace(matrixTemplateMatch[0], '')
-            .replace(vowelChartTemplateMatch[0], '')
-            .split('{{conlangName}}').join(escapeHtml(metadata.name))
-            .split('{{conlangInfoBox}}').join(infoRows),
-        content: contentHtml
-            .replace('<!-- CONLANG_PHONOLOGY_TABLES -->', phonologyContent)
-            .replace(romanizationTablesMatch[0], romanizationTables),
-    };
-}
-
 async function applyTemplate(contentHtml, outputPath, assetVersions, frontmatter = {}, articleCount = 0) {
     const templatePath = frontmatter.template === 'conlang_template.html'
         ? path.join(SRC_DIR, frontmatter.template)
@@ -339,7 +195,8 @@ async function processMarkdownFile(filePath, outputPath, assetVersions, articleC
         return { skipped: true, data };
     }
 
-    const htmlContent = marked.parse(content);
+    const markdownHtml = marked.parse(content);
+    const htmlContent = await renderGraphemeCards(markdownHtml);
     const html = await applyTemplate(htmlContent, outputPath, assetVersions, data, articleCount);
     await writePage(outputPath, html);
     return { skipped: false, data };
@@ -735,4 +592,216 @@ if (watchMode) {
     watch();
 } else {
     build();
+}
+
+// --- conlange pages specific ---
+const PHONEME_AUDIO_FILES = {
+    'p': 'Voiceless bilabial plosive.ogg',
+    'b': 'Voiced bilabial plosive.ogg',
+    't': 'Voiceless alveolar plosive.ogg',
+    'd': 'Voiced alveolar plosive.ogg',
+    'k': 'Voiceless velar plosive.ogg',
+    'g': 'Voiced velar plosive.ogg',
+    'ħ': 'Voiceless pharyngeal fricative.ogg',
+    'f': 'Voiceless labiodental fricative.ogg',
+    'v': 'Voiced labiodental fricative.ogg',
+    's': 'Voiceless alveolar sibilant.ogg',
+    'z': 'Voiced alveolar sibilant.ogg',
+    'ʁ': 'Voiced uvular fricative.ogg',
+    'h': 'Voiceless glottal fricative.ogg',
+    't͡s': 'Voiceless alveolar sibilant affricate.oga',
+    'd͡ʒ': 'Voiced palato-alveolar affricate.ogg',
+    'ʈ͡ʂ': 'Voiceless retroflex affricate.ogg',
+    'ɖ͡ʐ': 'Voiced retroflex affricate.ogg',
+    'l': 'Alveolar lateral approximant.ogg',
+    'j': 'Palatal approximant.ogg',
+    'w': 'Voiced labio-velar approximant.ogg',
+    'ɾ': 'Alveolar tap.ogg',
+    'm': 'Bilabial nasal.ogg',
+    'n': 'Alveolar nasal.ogg',
+    'i': 'Close front unrounded vowel.ogg',
+    'iː': 'Close front unrounded vowel.ogg',
+    'y': 'Close front rounded vowel.ogg',
+    'yː': 'Close front rounded vowel.ogg',
+    'u': 'Close back rounded vowel.ogg',
+    'uː': 'Close back rounded vowel.ogg',
+    'e': 'Close-mid front unrounded vowel.ogg',
+    'eː': 'Close-mid front unrounded vowel.ogg',
+    'o': 'Close-mid back rounded vowel.ogg',
+    'oː': 'Close-mid back rounded vowel.ogg',
+    'œ': 'Open-mid front rounded vowel.ogg',
+    'œː': 'Open-mid front rounded vowel.ogg',
+    'æ': 'Near-open front unrounded vowel.ogg',
+    'a': 'Open front unrounded vowel.ogg',
+    'aː': 'Open front unrounded vowel.ogg',
+    'ã': 'Open back unrounded nasal vowel.ogg',
+    'au': 'LL-Q5146 (por)-Nelson Ricardo 2500-au (diphthong).wav',
+};
+
+function renderPhonemeLink(phoneme) {
+    const audio = getPhonemeAudio(phoneme);
+    if (!audio) {
+        throw new Error(`No Wikimedia Commons audio mapping exists for phoneme "${phoneme}".`);
+    }
+
+    return `<a class="phoneme-audio" href="${escapeHtml(audio.filePageUrl)}" data-phoneme-audio="${escapeHtml(audio.audioUrl)}" aria-label="Écouter ${escapeHtml(phoneme)}" title="Écouter ${escapeHtml(phoneme)}">${escapeHtml(phoneme)}</a>`;
+}
+
+function getPhonemeAudio(phoneme) {
+    const fileName = PHONEME_AUDIO_FILES[phoneme];
+    if (!fileName) {
+        return null;
+    }
+
+    return {
+        audioUrl: `https://commons.wikimedia.org/wiki/Special:Redirect/file/${encodeURIComponent(fileName)}`,
+        filePageUrl: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(fileName.replaceAll(' ', '_'))}`,
+    };
+}
+
+function parseGraphemeCardAttributes(source) {
+    const attributes = {};
+    let remaining = source;
+
+    while (remaining.trim()) {
+        const match = /^\s*([a-z][\w-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(remaining);
+        if (!match) {
+            throw new Error(`Invalid grapheme-card attributes: "${source.trim()}".`);
+        }
+
+        const [, name, doubleQuotedValue, singleQuotedValue] = match;
+        if (!['gp', 'name', 'ipa'].includes(name)) {
+            throw new Error(`Unknown grapheme-card attribute "${name}".`);
+        }
+        if (Object.hasOwn(attributes, name)) {
+            throw new Error(`Duplicate grapheme-card attribute "${name}".`);
+        }
+
+        attributes[name] = (doubleQuotedValue ?? singleQuotedValue).trim();
+        remaining = remaining.slice(match[0].length);
+    }
+
+    for (const name of ['gp', 'name', 'ipa']) {
+        if (!attributes[name]) {
+            throw new Error(`Grapheme cards require a non-empty "${name}" attribute.`);
+        }
+    }
+
+    return attributes;
+}
+
+async function renderGraphemeCards(contentHtml) {
+    const cardTagPattern = /<grapheme-card\b([^>]*)\/>/gi;
+    if (!cardTagPattern.test(contentHtml)) {
+        return contentHtml;
+    }
+
+    cardTagPattern.lastIndex = 0;
+    const componentTemplate = await fs.readFile(
+        path.join(COMPONENTS_DIR, 'grapheme-card.html'),
+        'utf-8'
+    );
+    const renderedHtml = contentHtml.replace(cardTagPattern, (_tag, attributesSource) => {
+        const { gp, name, ipa } = parseGraphemeCardAttributes(attributesSource);
+        const audio = getPhonemeAudio(ipa);
+        const values = {
+            gp,
+            name,
+            ipa,
+            audioUrl: audio ? audio.audioUrl : '',
+            filePageUrl: audio ? audio.filePageUrl : '',
+        };
+
+        return componentTemplate.replace(/{{(\w+)}}/g, (placeholder, key) => {
+            if (!Object.hasOwn(values, key)) {
+                throw new Error(`Unknown grapheme-card template placeholder "${placeholder}".`);
+            }
+            return escapeHtml(values[key]);
+        });
+    });
+
+    if (/<grapheme-card\b/i.test(renderedHtml)) {
+        throw new Error('Grapheme-card tags must be self-closing.');
+    }
+
+    return renderedHtml;
+}
+
+function renderPhonemeList(value) {
+    return String(value ?? '')
+        .split(/\s*,\s*/)
+        .filter(Boolean)
+        .map(renderPhonemeLink)
+        .join(', ');
+}
+
+function renderConsonantsTable(template, matrix) {
+    const headers = matrix.columns
+        .map((column) => `<th scope="col">${escapeHtml(column)}</th>`)
+        .join('');
+    const rows = matrix.rows.map((row) => {
+        const cells = row.cells
+            .map((cell) => `<td>${renderPhonemeList(cell)}</td>`)
+            .join('');
+        return `<tr><th scope="row">${escapeHtml(row.label)}</th>${cells}</tr>`;
+    }).join('');
+
+    return template
+        .split('{{matrixTitle}}').join(escapeHtml(matrix.title))
+        .split('{{rowHeading}}').join(escapeHtml(matrix.rowHeading))
+        .split('{{columnHeadings}}').join(headers)
+        .split('{{matrixRows}}').join(rows);
+}
+
+function renderVowelChart(template, chart) {
+    const points = chart.points.map((point) =>
+        `<span class="vowel-chart-point" style="left:${escapeHtml(point.x)}%;top:${escapeHtml(point.y)}%">${renderPhonemeList(point.label)}</span>`
+    ).join('\n');
+
+    return template
+        .split('{{chartTitle}}').join(escapeHtml(chart.title))
+        .split('{{chartDescription}}').join(escapeHtml(chart.description))
+        .split('{{vowelChartPoints}}').join(points);
+}
+
+function renderConlangTemplate(template, contentHtml, metadata) {
+    const matrixTemplateMatch = template.match(
+        /<template id="conlang-matrix-template">([\s\S]*?)<\/template>/i
+    );
+
+    if (!matrixTemplateMatch) {
+        throw new Error('The conlang template is missing its phonology matrix template.');
+    }
+    const vowelChartTemplateMatch = template.match(
+        /<template id="conlang-vowel-chart-template">([\s\S]*?)<\/template>/i
+    );
+
+    if (!vowelChartTemplateMatch) {
+        throw new Error('The conlang template is missing its vowel chart template.');
+    }
+
+    const matrixTemplate = matrixTemplateMatch[1];
+    const infoRows = metadata.infobox.map(([label, value]) =>
+        `<tr><th scope="row">${escapeHtml(label)}</th><td>${escapeHtml(value)}</td></tr>`
+    ).join('');
+    const consonantTable = renderConsonantsTable(matrixTemplate, metadata.phonology.consonants);
+    const vowelChart = renderVowelChart(
+        vowelChartTemplateMatch[1],
+        metadata.phonology.vowels
+    );
+    const phonologyContent = `<div class="conlang-phonology-inventories">\n${consonantTable}\n${vowelChart}\n</div>`;
+
+    if (!contentHtml.includes('<!-- CONLANG_PHONOLOGY_TABLES -->')) {
+        throw new Error('The conlang Markdown page is missing its phonology table marker.');
+    }
+
+    return {
+        template: template
+            .replace(matrixTemplateMatch[0], '')
+            .replace(vowelChartTemplateMatch[0], '')
+            .split('{{conlangName}}').join(escapeHtml(metadata.name))
+            .split('{{conlangInfoBox}}').join(infoRows),
+        content: contentHtml
+            .replace('<!-- CONLANG_PHONOLOGY_TABLES -->', phonologyContent)
+    };
 }
