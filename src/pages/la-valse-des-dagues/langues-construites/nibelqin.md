@@ -151,8 +151,8 @@ Les graphèmes suivants correspondent aux phonèmes de l'inventaire :
 
 <grapheme-card gp="hò" name="hò" ipa="ħ"/>
 
-<grapheme-card gp="L" name="lo" ipa="l"/>
 <grapheme-card gp="AE" name="ae" ipa="ae"/>
+<grapheme-card gp="L" name="lo" ipa="l"/>
 </div>
 
 En romanisation, `h` note `/ħ/` lorsqu'il précède une voyelle portant un accent grave : `hò`, `hè`, `hì`, `hù`, `hà`. Dans les autres positions, `h` note `/h/`. 
