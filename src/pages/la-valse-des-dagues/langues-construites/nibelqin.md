@@ -149,7 +149,7 @@ Les graphèmes suivants correspondent aux phonèmes de l'inventaire :
 
 <grapheme-card gp="AN" name="an" ipa="ã"/>
 
-<grapheme-card gp="hò" name="hò" ipa="ħ"/>
+<grapheme-card gp="HÒ" name="hò" ipa="ħ"/>
 
 <grapheme-card gp="AE" name="ae" ipa="ae"/>
 <grapheme-card gp="L" name="lo" ipa="l"/>
