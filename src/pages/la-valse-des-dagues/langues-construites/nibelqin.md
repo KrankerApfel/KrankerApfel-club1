@@ -1,5 +1,6 @@
 ---
 title: "Nibel'qin"
+lang: lg-nbq
 template: conlang_template.html
 conlang:
   name: "Nibel'qin"
@@ -301,11 +302,20 @@ Remarquez que lorsqu'une diphtongue n'existe pas dans la phonologie de la langue
 
 ## Syntaxe - !!!! BROUILLON PAS FINI !!!!
 
-#### Conventions de glossage
+### Conventions de glossage
 
-Les glosses suivent une correspondance mot à mot avec la forme nibel'qin. Les éléments lexicaux sont en minuscules et les abréviations grammaticales en capitales. Le trait d’union marque une frontière entre morphèmes dans les deux lignes ; le point sépare les traits grammaticaux fusionnés dans une même forme ; le soulignement relie plusieurs mots de traduction correspondant à un seul mot nibelqin. La traduction libre est placée entre guillemets simples.
+Les glosses suivent une correspondance mot à mot avec la forme nibel'qin. Les éléments lexicaux sont en minuscules et les abréviations grammaticales en capitales. L'underscore relie plusieurs mots de traduction correspondant à un seul mot nibelqin. La traduction libre est placée entre guillemets simples.
 
-Abréviations : `1SG` = première personne du singulier ; `3SG` = troisième personne du singulier ; `INF` = infinitif ; `DEF.ART` = article défini ; `PL` = pluriel ; `ADJZ` = marqueur adjectival ; `V.PART` = particule verbale ; `ALL` = allatif ; `INS` = instrumental (moyen ou transmission).
+Abréviations : 
+- `nSG` = n-ième personne du singulier
+- `nPL` = n-ième personne du pluriel
+- `INF` = infinitif 
+- `DEF.ART` = article défini
+- `PL` = pluriel
+- `ADJZ` = adjectivisation
+- `V.PART` = particule verbale
+- `ALL` = allatif
+- `INS` = instrumental
 
 ### Règle des poids de syntagmes
 
@@ -329,9 +339,9 @@ L’objet, indiqué par un Complément d’Objet Direct ou Indirecte, complète 
 
 L'information apportée par un verbe à l'infinitf est moins importante que le verbe principale. Cette donnée sert à compléter le verbe, sans elle, le sens de la phrase peut-être totalement différent. Par exemple, "iel sort dehors" n'a rien à voir avec "iel sort manger dehors", ni avec "iel sort travailler dehors". L'information caractérisant toujours l'action, le verbe à l'infinitif sera placé avant l'objet mais après le verbe conjugué.
 
->> Nehe|bet zųra|nekes.
->> préparer-INF pommes_gâteau.
->> ‘Préparer un gâteau aux pommes.’
+>> Ere|ba nehe|bet zųra|nekes.
+>> arrêter-3SG préparer-INF pommes_gâteau.
+>> ‘Il arrête de préparer le gâteau aux pommes.’
 
 
 L’agent qui initie l’action est une précision optionnelle. En effet, puisque le verbe conjugué informe déjà des informations de temps et de personne — et que c’est souvent les seules informations qui intéresse l’interlocuteur nibelophone — son absence gêne rarement la compréhension de la phrase. Cela s’explique par la culture très communautaire des peuples d'Enoq, qui agissent rarement seule, l’agent est donc souvent indéfini ou déductible du contexte. 
@@ -401,34 +411,30 @@ OBJET > ACTION > AGENT
 
 A) __Emphase principale déplacée sur l’objet__
 
-Aru nehe-ba.
-bébé préparer-3SG.
-‘Le bébé, on le prépare / le bébé est préparé.’
+>> Aru nehe|ba.
+>> bébé préparer-3SG.
+>> ‘Le bébé, on le prépare / le bébé est préparé.’
 
 B) __Emphase principale déplacée sur l’objet et précision de l’agent__
 
-Aru nehe-ba __baba__.
-bébé préparer-3SG papa.
-‘Le bébé, __papa__ le prépare / le bébé est préparé par papa.’
+>> Aru nehe|ba __baba__.
+>> bébé préparer-3SG papa.
+>> ‘Le bébé, __papa__ le prépare / le bébé est préparé par papa.’
 
 C) __Emphase principale déplacée sur l'objet et verbe à particule__
 
-Pahrį al Hrųan lin kuda.
-Paris et Rouen aller.1SG V.PART.ALL.
-‘À Paris et à Rouen, je vais.’
+>> Pahrį al Hrųan lin kuda.
+>> Paris et Rouen aller.1SG V.PART.ALL.
+>> ‘À Paris et à Rouen, je vais.’
 
 D) __Emphase principale déplacée sur l'objet et verbe modal__
 
-Zųranekes nehe-bet van.
-pommes_gâteau préparer-INF devoir.1SG.
-‘Un gâteau aux pommes, je dois préparer / un gâteau aux pommes doit être préparé par moi.’
-
+>> Zųranekes nehe|bet van.
+>> pommes_gâteau préparer-INF devoir.1SG.
+>> ‘Un gâteau aux pommes, je dois préparer / un gâteau aux pommes doit être préparé par moi.’
 |<
 
 Pour un verbe modal ou à particule, lorsque l’emphase est déplacée sur l’objet, la règle d’Inversion Verbe-Objet prime sur la règle d’encadrement. Pour les verbes modaux, ce n'est jamais l'objet seul qui est mis en avant, l'action qu'il subit pass aussi devant le modal. L’agent, de part son caractère optionnelle, restera toujours en dernière position avec une emphase secondaire. On remarque donc que l’agent est un statique, sa position sera toujours en dernier peut importe l’intention du locuteur, il est donc un point de repère dans la phrase.
-
-Lorsqu’un verbe à particule est inversé avec son objet, la particule reste séparée du verbe conjugué et se place après lui (par exemple `lin kuda`).
-
 
 ### Adjectifs
 

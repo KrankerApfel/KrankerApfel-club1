@@ -193,6 +193,20 @@ function escapeHtml(value) {
     })[character]);
 }
 
+function renderConstructedLanguageWords(markdown, languageCode) {
+    if (!languageCode) {
+        return markdown;
+    }
+
+    const escapedLanguageCode = escapeHtml(languageCode);
+    return markdown.replace(
+        /(^|[^A-Za-z0-9_])_(?!_)([^_\r\n]*?\S)_(?![A-Za-z0-9_])/g,
+        (_match, prefix, text) => (
+            `${prefix}<span lang="${escapedLanguageCode}">${text}</span>`
+        )
+    );
+}
+
 function parseTipContent(tipContent, filePath) {
     const content = tipContent.trim();
     const paragraphBreak = content.search(/\r?\n\s*\r?\n/);
@@ -375,7 +389,7 @@ function renderGlossAligner(template, { text, gloss, tr, lit }) {
     });
 }
 
-async function renderMarkdown(content, filePath) {
+async function renderMarkdown(content, filePath, frontmatter = {}) {
     const { content: markdownWithGlossAligners, glossAligners } = extractGlossAligners(content, filePath);
     const tips = [];
     const markdownWithTips = markdownWithGlossAligners.replace(/>\|([\s\S]*?)\|</g, (_match, tipContent) => {
@@ -388,7 +402,14 @@ async function renderMarkdown(content, filePath) {
         throw new Error(`Unclosed tips block in "${filePath}".`);
     }
 
-    let html = marked.parse(markdownWithTips);
+    const languageCode = typeof frontmatter.lang === 'string'
+        ? frontmatter.lang.trim()
+        : '';
+    const markdownWithConstructedLanguageWords = renderConstructedLanguageWords(
+        markdownWithTips,
+        languageCode
+    );
+    let html = marked.parse(markdownWithConstructedLanguageWords);
     if (tips.length > 0) {
         const tipsComponent = await loadComponent('tips');
         tips.forEach(({ header, text }, index) => {
@@ -453,7 +474,7 @@ async function processMarkdownFile(filePath, outputPath, assetVersions, articleC
         return { skipped: true, data };
     }
 
-    const markdownHtml = await renderMarkdown(content, filePath);
+    const markdownHtml = await renderMarkdown(content, filePath, data);
     const htmlContent = await renderGraphemeCards(markdownHtml);
     const html = await applyTemplate(htmlContent, outputPath, assetVersions, data, articleCount);
     await writePage(outputPath, html);

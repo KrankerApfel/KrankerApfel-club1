@@ -75,6 +75,7 @@ Tout fichier `.md` ou `.html` sous `src/pages/` est compilé en conservant son a
   `build/pages/hongrois/cours/cours.html`.
 - Pour un fichier HTML, seul le contenu situé entre ses balises `<body>` est inséré dans le template.
 - Pour un fichier Markdown, son contenu est converti avec Marked.
+- Si le frontmatter définit `lang: lg-nbq` (ou un autre code de langue), les mots `_text_` sont rendus en `<span lang="lg-nbq">text</span>` sans être transformés en italique Markdown.
 
 Un bloc de conseil Markdown peut être délimité par `>|` et `|<`. Le premier paragraphe fournit le header, et le reste le texte. Le build convertit le texte en Markdown puis insère ces deux valeurs dans le composant `src/components/tips.html` :
 
