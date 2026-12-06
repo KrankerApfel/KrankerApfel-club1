@@ -60,13 +60,14 @@ async function getAssetVersion(filePath) {
 }
 
 async function getAssetVersions() {
-    const [style, sidebarScript, phonemeAudioScript] = await Promise.all([
+    const [style, sidebarScript, glossAlignerScript, phonemeAudioScript] = await Promise.all([
         getAssetVersion(path.join(SRC_DIR, 'css', 'style.css')),
         getAssetVersion(path.join(SRC_DIR, 'js', 'sidebar.js')),
+        getAssetVersion(path.join(SRC_DIR, 'js', 'gloss-aligner.js')),
         getAssetVersion(path.join(SRC_DIR, 'js', 'phoneme-audio.js')),
     ]);
 
-    return { style, sidebarScript, phonemeAudioScript };
+    return { style, sidebarScript, glossAlignerScript, phonemeAudioScript };
 }
 
 async function cleanBuild() {
@@ -169,6 +170,7 @@ function fixAssetPaths(html, outputPath, assetVersions) {
     return html
         .replace(/href="\.\/css\/style\.css"/g, `href="${assetRoot}css/style.css?v=${assetVersions.style}"`)
         .replace(/src="\.\/js\/sidebar\.js"/g, `src="${assetRoot}js/sidebar.js?v=${assetVersions.sidebarScript}"`)
+        .replace(/src="\.\/js\/gloss-aligner\.js"/g, `src="${assetRoot}js/gloss-aligner.js?v=${assetVersions.glossAlignerScript}"`)
         .replace(/src="\.\/js\/phoneme-audio\.js"/g, `src="${assetRoot}js/phoneme-audio.js?v=${assetVersions.phonemeAudioScript}"`)
         .replace(/href="favicon\.png"/g, `href="${assetRoot}favicon.png"`);
 }
@@ -219,9 +221,164 @@ function parseTipContent(tipContent, filePath) {
     };
 }
 
+function removeGlossTextDelimiters(text) {
+    const trimmed = text.trim();
+    if (
+        trimmed.startsWith('_')
+        && trimmed.endsWith('_')
+        && !trimmed.startsWith('__')
+        && !trimmed.endsWith('__')
+    ) {
+        return trimmed.slice(1, -1);
+    }
+
+    return trimmed;
+}
+
+function getGlossAlignerMorphemes(textWord, glossWord) {
+    const textMorphemes = textWord.split('|');
+    if (textMorphemes.some((morpheme) => !morpheme)) {
+        return null;
+    }
+
+    const glossSeparators = textMorphemes.length > 1 ? ['-', '_'] : ['-'];
+    const matchingSeparators = glossSeparators.filter((separator) => {
+        const glossMorphemes = glossWord.split(separator);
+        return glossMorphemes.length === textMorphemes.length
+            && glossMorphemes.every(Boolean);
+    });
+
+    if (matchingSeparators.length !== 1) {
+        return null;
+    }
+
+    const glossSeparator = matchingSeparators[0];
+    return {
+        textMorphemes,
+        glossMorphemes: glossWord.split(glossSeparator),
+        glossSeparator,
+    };
+}
+
+function extractGlossAligners(content, filePath) {
+    const lines = content.split(/\r?\n/);
+    const outputLines = [];
+    const glossAligners = [];
+    let lineIndex = 0;
+
+    while (lineIndex < lines.length) {
+        const firstLineMatch = /^\s*>>[ \t]?(.*)$/.exec(lines[lineIndex]);
+        if (!firstLineMatch) {
+            outputLines.push(lines[lineIndex]);
+            lineIndex += 1;
+            continue;
+        }
+
+        const startLine = lineIndex + 1;
+        const blockLines = [];
+        while (lineIndex < lines.length) {
+            const lineMatch = /^\s*>>[ \t]?(.*)$/.exec(lines[lineIndex]);
+            if (!lineMatch) {
+                break;
+            }
+            blockLines.push(lineMatch[1].trim());
+            lineIndex += 1;
+        }
+
+        if (blockLines.length !== 3 && blockLines.length !== 4) {
+            throw new Error(
+                `GlossAligner in "${filePath}" at line ${startLine} must have text, gloss, translation, and optional literal translation.`
+            );
+        }
+
+        const [rawText, gloss, tr, lit = ''] = blockLines;
+        const text = removeGlossTextDelimiters(rawText)
+            .replace(/^Ex\s*:\s*/i, '');
+        const textWords = text.split(/\s+/).filter(Boolean);
+        const glossWords = gloss.split(/\s+/).filter(Boolean);
+
+        if (!text || !gloss || !tr || (blockLines.length === 4 && !lit)) {
+            throw new Error(`GlossAligner in "${filePath}" at line ${startLine} has an empty field.`);
+        }
+        if (textWords.length !== glossWords.length) {
+            throw new Error(
+                `GlossAligner in "${filePath}" at line ${startLine} has ${textWords.length} text words and ${glossWords.length} gloss words.`
+            );
+        }
+        textWords.forEach((textWord, wordIndex) => {
+            if (!getGlossAlignerMorphemes(textWord, glossWords[wordIndex])) {
+                throw new Error(
+                    `GlossAligner in "${filePath}" at line ${startLine} has mismatched morphemes in "${textWord}" and "${glossWords[wordIndex]}".`
+                );
+            }
+        });
+
+        const index = glossAligners.length;
+        glossAligners.push({ text, gloss, tr, lit });
+        outputLines.push('', `<!--__MARKDOWN_GLOSS_ALIGNER_${index}__-->`, '');
+    }
+
+    return {
+        content: outputLines.join('\n'),
+        glossAligners,
+    };
+}
+
+function renderGlossAlignerRow(words, className, textWords) {
+    const isText = className === 'gloss-aligner__text';
+    let colorIndex = 0;
+    let alignmentIndex = 0;
+
+    return words.map((word, wordIndex) => {
+        const alignment = isText ? null : getGlossAlignerMorphemes(textWords[wordIndex], word);
+        if (!isText && !alignment) {
+            throw new Error(
+                `GlossAligner word "${textWords[wordIndex]}" cannot be segmented to match "${word}".`
+            );
+        }
+        const morphemes = isText ? word.split('|') : alignment.glossMorphemes;
+        const renderedMorphemes = morphemes.map((morpheme, morphemeIndex) => {
+            const separator = !isText && morphemeIndex > 0
+                ? alignment.glossSeparator
+                : '';
+            const content = isText
+                ? marked.parseInline(escapeHtml(morpheme))
+                : escapeHtml(morpheme);
+            const currentColorIndex = colorIndex % 8;
+            const rendered = `${separator}<span class="gloss-aligner__aligned-word gloss-aligner__aligned-word--${currentColorIndex}" data-alignment-index="${alignmentIndex}"><span class="gloss-aligner__word gloss-aligner__word--${currentColorIndex}">${content}</span></span>`;
+            colorIndex += 1;
+            alignmentIndex += 1;
+            return rendered;
+        });
+        return renderedMorphemes.join('');
+    }).join(' ');
+}
+
+function renderGlossAligner(template, { text, gloss, tr, lit }) {
+    const textWords = text.split(/\s+/).filter(Boolean);
+    const glossWords = gloss.split(/\s+/).filter(Boolean);
+    const literalTranslation = lit
+        ? `<p class="gloss-aligner__lit">${marked.parseInline(escapeHtml(lit))}</p>`
+        : '';
+    const values = {
+        textWords: renderGlossAlignerRow(textWords, 'gloss-aligner__text', textWords),
+        glossWords: renderGlossAlignerRow(glossWords, 'gloss-aligner__gloss', textWords),
+        literalTranslation,
+        translation: marked.parseInline(escapeHtml(tr)),
+    };
+
+    return template.replace(/{{(\w+)}}/g, (placeholder, key) => {
+        if (!Object.hasOwn(values, key)) {
+            throw new Error(`Unknown GlossAligner template placeholder "${placeholder}".`);
+        }
+        return values[key];
+    });
+}
+
 async function renderMarkdown(content, filePath) {
+    const { content: markdownWithGlossAligners, glossAligners } = extractGlossAligners(content, filePath);
     const tips = [];
-    const markdownWithTips = content.replace(/>\|([\s\S]*?)\|</g, (_match, tipContent) => {
+    const markdownWithTips = markdownWithGlossAligners.replace(/>\|([\s\S]*?)\|</g, (_match, tipContent) => {
         const placeholder = `<!--__MARKDOWN_TIP_${tips.length}__-->`;
         tips.push(parseTipContent(tipContent, filePath));
         return `\n\n${placeholder}\n\n`;
@@ -239,6 +396,15 @@ async function renderMarkdown(content, filePath) {
                 .replace('{{header}}', () => header)
                 .replace('{{text}}', () => text);
             html = html.replace(`<!--__MARKDOWN_TIP_${index}__-->`, renderedTip);
+        });
+    }
+    if (glossAligners.length > 0) {
+        const glossAlignerTemplate = await loadComponent('gloss-aligner');
+        glossAligners.forEach((glossAligner, index) => {
+            html = html.replace(
+                `<!--__MARKDOWN_GLOSS_ALIGNER_${index}__-->`,
+                renderGlossAligner(glossAlignerTemplate, glossAligner)
+            );
         });
     }
     return html;

@@ -301,6 +301,12 @@ Remarquez que lorsqu'une diphtongue n'existe pas dans la phonologie de la langue
 
 ## Syntaxe - !!!! BROUILLON PAS FINI !!!!
 
+#### Conventions de glossage
+
+Les glosses suivent une correspondance mot à mot avec la forme nibel'qin. Les éléments lexicaux sont en minuscules et les abréviations grammaticales en capitales. Le trait d’union marque une frontière entre morphèmes dans les deux lignes ; le point sépare les traits grammaticaux fusionnés dans une même forme ; le soulignement relie plusieurs mots de traduction correspondant à un seul mot nibelqin. La traduction libre est placée entre guillemets simples.
+
+Abréviations : `1SG` = première personne du singulier ; `3SG` = troisième personne du singulier ; `INF` = infinitif ; `DEF.ART` = article défini ; `PL` = pluriel ; `ADJZ` = marqueur adjectival ; `V.PART` = particule verbale ; `ALL` = allatif ; `INS` = instrumental (moyen ou transmission).
+
 ### Règle des poids de syntagmes
 
 En Nibelqin, l'ordre des mots est crucial pour comprendre leur fonction syntaxique, c’est-à-dire, leur rôle dans la phrase. Le mot ou syntagme portant l’information la plus importante est placée en premier. On dit qu’il contient l’information capitale, qu’il est de poids ou d’importance supérieur, ou encore qu’il porte l’emphase. Ainsi, les éléments s’ordonne dans l’ordre décroissant de leur poids. C’est ce qu’on appelle l’ordre du poids des syntagmes. Une conséquence de ce fonctionnement est que l’intention du locuteur sur ce qu’iel veut mettre en lumière, c'est-à-dire ce qu’iel considère comme important, peut modifier cet ordre. C’est pourquoi il existe des règles de priorité et des éléments invariables en position appelés des statiques.
@@ -316,31 +322,31 @@ L’action, généralement indiqué par un verbe, renseigne l’information la p
 
 L’objet, indiqué par un Complément d’Objet Direct ou Indirecte, complète le verbe en indiquant qui ou quoi subit l’action. C’est la seconde information la plus importante; elle se place donc juste après le verbe.
 
-> Ex : Sin zųra.
-> mange-1SG pomme.
-> ⇒ Je mange une pomme.
+>> Sin zųra.
+>> manger.1SG pomme.
+>> ‘Je mange une pomme.’
 
 
 L'information apportée par un verbe à l'infinitf est moins importante que le verbe principale. Cette donnée sert à compléter le verbe, sans elle, le sens de la phrase peut-être totalement différent. Par exemple, "iel sort dehors" n'a rien à voir avec "iel sort manger dehors", ni avec "iel sort travailler dehors". L'information caractérisant toujours l'action, le verbe à l'infinitif sera placé avant l'objet mais après le verbe conjugué.
 
-> Ex : Nehebet zųranekes.
-> préparer pomme-gâteau.
-> ⇒ Préparer un gâteau aux pommes.
+>> Nehe|bet zųra|nekes.
+>> préparer-INF pommes_gâteau.
+>> ‘Préparer un gâteau aux pommes.’
 
 
 L’agent qui initie l’action est une précision optionnelle. En effet, puisque le verbe conjugué informe déjà des informations de temps et de personne — et que c’est souvent les seules informations qui intéresse l’interlocuteur nibelophone — son absence gêne rarement la compréhension de la phrase. Cela s’explique par la culture très communautaire des peuples d'Enoq, qui agissent rarement seule, l’agent est donc souvent indéfini ou déductible du contexte. 
 
-> Ex : Neheba aru.
-> prépare-3SG bébé.
-> ⇒ On prépare le bébé.
+>> Nehe|ba aru.
+>> préparer-3SG bébé.
+>> ‘On prépare le bébé.’
 
 Préciser l’agent, alors qu'il est optionel, attire sur lui l’attention de l’interlocuteur. On dit qu'il porte une emphase secondaire. Néanmoins, son poids reste inférieur à l’action qui, par ses trois poids d’information, porte l’emphase principale. C'est pourquoi la position de l'agent demeure la dernière. 
 
 En français, la traduction la plus proche de l'emphase secondaire revient à repréciser qui agit avec un complément d'agent. Voici un exemple où le mot portant l’emphase secondaire est souligné.
 
-> Ex : Neheba aru __baba__.
-> prépare-3SG bébé papa.
-> ⇒ Il prépare le bébé, __papa__.
+>> Nehe|ba aru __baba__.
+>> préparer-3SG bébé papa.
+>> ‘Iel prépare le bébé, __papa__.’
 
 
 
@@ -363,15 +369,15 @@ Action > Objet > Complément du verbe > Agent
 
 Remarquons que les nibelophones savent quand un verbe peut avoir une particule et vont naturellement être attentifs à la suite de la phrase pour repérer le reste de l’information capitale.
 
-> Ex : Lin Pahrį al Hrųan kuda.
-> Aller-1SG Paris et Rouen V.PART.ALLATIF.
-> ⇒ Je vais à Paris et à Rouen.
+>> Lin Pahrį al Hrųan kuda.
+>> aller.1SG Paris et Rouen V.PART.ALL.
+>> ‘Je vais à Paris et à Rouen.’
 
 Cette logique fonctionne aussi pour les verbes modaux et l'infinitif auquel il se rapporte. En effet, un modal n'étant jamais employé seul, on sait naturellement que l'information est incomplète tant qu'on a pas entendu l'infinitif qui l'accompagne, ce qui force à écouter toute la pharse. L'infinitif des verbes modaux se retrouve donc, non pas après le verbe conjugué comme d'habitude, mais en dernière position.
 
-> Ex : Van zųranekes nehebet.
-> dois-1SG pomme-gâteau préparer.
-> Je dois préparer un gâteau aux pommes. 
+>> Van zųra|nekes nehe|bet.
+>> devoir.1SG pommes_gâteau préparer-INF.
+>> ‘Je dois préparer un gâteau aux pommes.’
 
 ### Déplacement d'emphase et voix passive
 
@@ -395,53 +401,55 @@ OBJET > ACTION > AGENT
 
 A) __Emphase principale déplacée sur l’objet__
 
-Aru neheba.
-bébé prépare-3SG.
-⇒ Le bébé, on le prépare. / Le bébé est préparé
+Aru nehe-ba.
+bébé préparer-3SG.
+‘Le bébé, on le prépare / le bébé est préparé.’
 
 B) __Emphase principale déplacée sur l’objet et précision de l’agent__
 
-Aru neheba __baba__.
-bébé prépare-3SG papa.
-⇒ Le bébé, __papa__ le prépare. / Le bébé est préparé par papa
+Aru nehe-ba __baba__.
+bébé préparer-3SG papa.
+‘Le bébé, __papa__ le prépare / le bébé est préparé par papa.’
 
 C) __Emphase principale déplacée sur l'objet et verbe à particule__
 
-Pahrį al Hrųan linkuda
-Paris et Rouen aller-1SG-V.PART.ALLATIF.
-⇒ À Paris et à rouen, je vais
+Pahrį al Hrųan lin kuda.
+Paris et Rouen aller.1SG V.PART.ALL.
+‘À Paris et à Rouen, je vais.’
 
 D) __Emphase principale déplacée sur l'objet et verbe modal__
 
-Zųranekes nehebet van.
-pomme-gâteau préparer dois-1SG.
-⇒ Un gâteau au pomme, je dois préparer. / Un gâteau au pomme dois être préparé par moi.
+Zųranekes nehe-bet van.
+pommes_gâteau préparer-INF devoir.1SG.
+‘Un gâteau aux pommes, je dois préparer / un gâteau aux pommes doit être préparé par moi.’
 
 |<
 
 Pour un verbe modal ou à particule, lorsque l’emphase est déplacée sur l’objet, la règle d’Inversion Verbe-Objet prime sur la règle d’encadrement. Pour les verbes modaux, ce n'est jamais l'objet seul qui est mis en avant, l'action qu'il subit pass aussi devant le modal. L’agent, de part son caractère optionnelle, restera toujours en dernière position avec une emphase secondaire. On remarque donc que l’agent est un statique, sa position sera toujours en dernier peut importe l’intention du locuteur, il est donc un point de repère dans la phrase.
+
+Lorsqu’un verbe à particule est inversé avec son objet, la particule reste séparée du verbe conjugué et se place après lui (par exemple `lin kuda`).
 
 
 ### Adjectifs
 
 L'adjectif s'agglutine devant le nom qu'il qualifie : 
  
-> _Ü djesorare._ 
-> DET.DEF belle-mélodie.
-> ⇒ La belle mélodie.
+>> _Ü dje|sorare._
+>> DEF.ART belle-mélodie.
+>> ‘La belle mélodie.’
 
 Lorsque plusieurs adjectifs qualifit un même nom, la conjonction _al_ s'agglutine également avec. un "k" est ajouté si le mot précédent se termine par une voyelle. _al_ n'est obligatoire qu'à partir de trois adjectifs, mais il est commun de l'utiliser quand on a que deux adjectifs, surtout dans un contexte formel ou polis. La romanisation facilite la lecture en séparant les adjectifs par un trait d'union mais il n'y a aucun marqueur de liaison dans les abjads Valoron et Cérémonial.
 
-> _Ü dje-kal-eluänsorare._ 
-> DET.DEF belle-et-claire-mélodie.
-> ⇒ La belle et claire mélodie.
+>> _Ü dje|kal|eluän|sorare._
+>> DEF.ART belle-et-claire-mélodie.
+>> ‘La belle et claire mélodie.’
  
 On peut aussi utliser le marqueur adjectival `nae` pour exprimer un état ou une qualité qui se rapport au groupe nominale qui le suit. C'est surtout utilisé quand il y a plus q'un seul mot à qualifier.
 Si l'adjectif qualifit plusieurs chose, il est mis au pluriel avec l'affixe _mų_.
 
-> _Ü mųdjenae sorare al zųra._
-> DET.DEF PL-beauté-POSS.ADJECTIVAL mélodie et pomme.
-> ⇒ La belle mélodie et la belle pomme. 
+>> _Ü mų|dje|nae sorare al zųra._
+>> DEF.ART PL-beauté-ADJZ mélodie et pomme.
+>> ‘La belle mélodie et la belle pomme.’
 
 
 ### Proposition relative
@@ -456,25 +464,109 @@ L'infinitif se place après son objet. Dans une construction téléologique, l'o
 
 Notons que dans cet exemple, _sohrabąba_ est au pluriel large, "notre chœur" étant traité comme une foule indénombrable. _Juntsaezįr_ pose le cadre temporel, les compléments circonstanciel sont des statiques toujours placées en début de phrase. Dans la dernière relative, `qieseli`, verbe conjugué à la troisième personne du dual, est rejeté en fin de proposition.
 
+>|
+**🎓 Résumé des règles**
+
+STATIQUE > ÉLÉMENTS SELON L’EMPHASE > AGENT STATIQUE
+
+1) __Les statiques gardent leur place__
+
+>> Juntsaezįr, Zųra kale|ba kudu mama.
+>> au_crépuscule pomme posséder-3SG V.PART.INS maman.
+>> ‘Au crépuscule, la pomme, maman la donne.’
+
+2) __Emphase sur l’action, sans agent__
+
+ACTION > OBJET
+
+>> Kale|ba zųra kudu.
+>> posséder-3SG pomme V.PART.INS.
+>> ‘On donne la pomme.’
+
+3) __Emphase sur l’action, avec agent__
+
+ACTION > OBJET > AGENT
+
+>> Kale|ba zųra kudu mama.
+>> posséder-3SG pomme V.PART.INS maman.
+>> ‘Maman donne la pomme.’
+
+4) __Emphase sur l’objet, sans agent : inversion__
+
+OBJET > ACTION
+
+>> Zųra kale|ba kudu.
+>> pomme posséder-3SG V.PART.INS.
+>> ‘La pomme, on la donne.’
+
+5) __Emphase sur l’objet, avec agent : inversion__
+
+OBJET > ACTION > AGENT
+
+>> Zųra kale|ba kudu mama.
+>> pomme posséder-3SG V.PART.INS maman.
+>> ‘La pomme, maman la donne.’
+
+6) __Verbe à particule, sans inversion__
+
+ACTION > OBJET > PARTICULE
+
+>> Lin Pahrį al Hrųan kuda.
+>> aller.1SG Paris et Rouen V.PART.ALL.
+>> ‘Je vais à Paris et à Rouen.’
+
+7) __Verbe à particule, avec inversion__
+
+OBJET > VERBE CONJUGUÉ > PARTICULE (séparée)
+
+>> Pahrį al Hrųan lin kuda.
+>> Paris et Rouen aller.1SG V.PART.ALL.
+>> ‘À Paris et à Rouen, je vais.’
+
+8) __Infinitif non modal__
+
+VERBE CONJUGUÉ > INFINITIF > OBJET
+
+>> Lin nehe|bet zųra|nekes.
+>> aller.1SG préparer-INF pommes_gâteau.
+>> ‘Je vais préparer un gâteau aux pommes.’
+
+9) __Verbe modal, sans inversion__
+
+MODAL CONJUGUÉ > OBJET > INFINITIF
+
+>> Van zųra|nekes nehe|bet.
+>> devoir.1SG pommes_gâteau préparer-INF.
+>> ‘Je dois préparer un gâteau aux pommes.’
+
+10) __Verbe modal, avec inversion__
+
+OBJET > INFINITIF > MODAL CONJUGUÉ
+
+>> Zųra|nekes nehe|bet van.
+>> pommes_gâteau préparer-INF devoir.1SG.
+>> ‘Un gâteau aux pommes, je dois préparer.’
+|<
+
 📖 Règle de priorité de l’Inversion Verbe-Objet
 
 A ) Emphase principale sur l’action.
-→ Kaleba zųra kuda.
-[iel] possède [la] pomme + part. transmission.
-⇒ On donne la pomme
+>> Kale|ba zųra kudu.
+>> posséder-3SG pomme V.PART.INS.
+>> ‘On donne la pomme.’
 
 B ) Emphase principale déplacée sur l’objet : priorité à l’inversion
-→ Zųra kaleba kuda.
-[la] pomme [iel] possède + part. transmission.
-⇒ La pomme, on l’a donne
+>> Zųra kale|ba kudu.
+>> pomme posséder-3SG V.PART.INS.
+>> ‘La pomme, on la donne.’
 
 A’ ) Emphase principale sur l’action et précision de l’agent.
-→ Kaleba zųra kuda mama.
-[iel] possède [la] pomme + part. transmission[,] maman.
-⇒ Elle donne la pomme, maman
+>> Kale|ba zųra kudu mama.
+>> posséder-3SG pomme V.PART.INS maman.
+>> ‘Maman donne la pomme.’
 
 B’ ) Emphase principale déplacée sur l’objet et précision de l’agent :
 priorité à l’inversion
-→ Zųra kaleba kuda mama.
-[la] pomme [iel] possède + part. transmission.
-⇒ La pomme, elle est donné par maman.
+>> Zųra kale|ba kudu mama.
+>> pomme posséder-3SG V.PART.INS maman.
+>> ‘La pomme, maman la donne.’
