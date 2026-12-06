@@ -12,6 +12,45 @@ const COMPONENTS_DIR = path.join(SRC_DIR, 'components');
 const TEMPLATE_PATH = path.join(SRC_DIR, 'template.html');
 const SIDEBAR_TEMPLATE_PATH = path.join(COMPONENTS_DIR, 'sidebar.html');
 const ARTICLES_DIRECTORY_NAME = 'articles';
+
+marked.use({
+    extensions: [{
+        name: 'underline',
+        level: 'inline',
+        start(source) {
+            return source.indexOf('__');
+        },
+        tokenizer(source) {
+            const match = /^__(?!_)(?=\S)([\s\S]*?\S)__(?!_)/.exec(source);
+            if (!match) {
+                return undefined;
+            }
+
+            return {
+                type: 'underline',
+                raw: match[0],
+                text: match[1],
+                tokens: this.lexer.inlineTokens(match[1]),
+            };
+        },
+        renderer(token) {
+            return `<u>${this.parser.parseInline(token.tokens)}</u>`;
+        },
+        childTokens: ['tokens'],
+    }],
+    renderer: {
+        blockquote(quote) {
+            const quoteWithLineBreaks = quote.replace(/<p>([\s\S]*?)<\/p>/g, (_match, paragraph) => {
+                const formattedParagraph = paragraph.replace(/(<br\s*\/?>)?\n/g, (lineBreak, existingBreak) => (
+                    existingBreak ? lineBreak : '<br>\n'
+                ));
+                return `<p>${formattedParagraph}</p>`;
+            });
+            return `<blockquote>\n${quoteWithLineBreaks}</blockquote>\n`;
+        },
+    },
+});
+
 async function getAssetVersion(filePath) {
     const content = await fs.readFile(filePath);
     return crypto.createHash('sha256')
@@ -152,6 +191,59 @@ function escapeHtml(value) {
     })[character]);
 }
 
+function parseTipContent(tipContent, filePath) {
+    const content = tipContent.trim();
+    const paragraphBreak = content.search(/\r?\n\s*\r?\n/);
+    let header;
+    let text;
+
+    if (paragraphBreak >= 0) {
+        header = content.slice(0, paragraphBreak).trim();
+        text = content.slice(paragraphBreak).trim();
+        header = header.replace(/^(\*\*?)(.+?)\1$/, '$2').trim();
+    } else {
+        const inlineHeader = content.match(/^(\*\*?)(.+?)\1\s+([\s\S]+)$/);
+        if (inlineHeader) {
+            header = inlineHeader[2].trim();
+            text = inlineHeader[3].trim();
+        }
+    }
+
+    if (!header || !text) {
+        throw new Error(`Tips block in "${filePath}" must contain a header and text.`);
+    }
+
+    return {
+        header: escapeHtml(header),
+        text: marked.parse(text),
+    };
+}
+
+async function renderMarkdown(content, filePath) {
+    const tips = [];
+    const markdownWithTips = content.replace(/>\|([\s\S]*?)\|</g, (_match, tipContent) => {
+        const placeholder = `<!--__MARKDOWN_TIP_${tips.length}__-->`;
+        tips.push(parseTipContent(tipContent, filePath));
+        return `\n\n${placeholder}\n\n`;
+    });
+
+    if (markdownWithTips.includes('>|') || markdownWithTips.includes('|<')) {
+        throw new Error(`Unclosed tips block in "${filePath}".`);
+    }
+
+    let html = marked.parse(markdownWithTips);
+    if (tips.length > 0) {
+        const tipsComponent = await loadComponent('tips');
+        tips.forEach(({ header, text }, index) => {
+            const renderedTip = tipsComponent
+                .replace('{{header}}', () => header)
+                .replace('{{text}}', () => text);
+            html = html.replace(`<!--__MARKDOWN_TIP_${index}__-->`, renderedTip);
+        });
+    }
+    return html;
+}
+
 async function applyTemplate(contentHtml, outputPath, assetVersions, frontmatter = {}, articleCount = 0) {
     const templatePath = frontmatter.template === 'conlang_template.html'
         ? path.join(SRC_DIR, frontmatter.template)
@@ -195,7 +287,7 @@ async function processMarkdownFile(filePath, outputPath, assetVersions, articleC
         return { skipped: true, data };
     }
 
-    const markdownHtml = marked.parse(content);
+    const markdownHtml = await renderMarkdown(content, filePath);
     const htmlContent = await renderGraphemeCards(markdownHtml);
     const html = await applyTemplate(htmlContent, outputPath, assetVersions, data, articleCount);
     await writePage(outputPath, html);

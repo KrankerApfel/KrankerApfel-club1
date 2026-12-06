@@ -4,7 +4,7 @@ template: conlang_template.html
 conlang:
   name: "Nibel'qin"
   infobox:
-    - ["Pays", "Île d'Enok"]
+    - ["Pays", "Île d'Enoq"]
     - ["Locutaires", "12 000 000"]
     - ["Création", "2024"]
     - ["État", "Langue active"]
@@ -68,15 +68,11 @@ conlang:
 
 # Nibel'qin
 
-### Échantillon
+## Échantillon
 
 | Romanisation | Prononciation | Sens
 | --- | --- | --- | 
 | Niber kaleb'du ! | `/ni.bɛɾ ka.læb.du/` | Bonjour <p style="font-size:0.9em">(lit.« je transmets respect»)</p> 
-
-<p class='valoron'>Juntsaezįr, sorabąba sorare eluän al rwen faekhurkdu bǫ̈rnae lįja'qin; vazahanhòma ga pįl alefaharbet kuda wädjät, albi munügot vąu qieseli</p>
-
-<p class='valoron'>jnʦzr, srbb srr lWn l rWn fKhrKd brn lj'qn; vzhnhm g pl lfhrbt Kd Wʤt, lb mngt v qsl</p>
 
 Le nibel'qin (`/ni.bɛl.kin/`) est une langue inventée en 2024 pour l'univers de mon jeu de rôle et de mon roman *La Valse Des Dagues*. 
 
@@ -84,85 +80,79 @@ Le nibel'qin (`/ni.bɛl.kin/`) est une langue inventée en 2024 pour l'univers d
 
 
 
-### Diégèse
+## Diégèse
 
-Bien que peu parlée au sein de l'Archipel, le protectorat de Gweltot-La-Forte (Daed'Gweltot `/daed gwel.to/`), situé sur l'île d'Enok, en à fait sa langue officielle. Ce choix est une revendication identitaire qui est chers aux Gwelfortien·nes (Gwel'daed'qin `/gwel daed kin/`) car leur langue est un point centrale de leurs valeurs puisqu'elle est construite de sorte à favoriser les intéractions respectueuses et bienveillantes. Elle possède aussi un rôle stratégique, car certains mécanismes magiques dépendent du sens des mots.
+Bien que peu parlée au sein de l'Archipel, le protectorat de Gweltot-La-Forte (Daed'Gweltot `/daed gwel.to/`), situé sur l'île d'Enoq, en à fait sa langue officielle. Ce choix est une revendication identitaire qui est chers aux Gwelfortien·nes (Gwel'daed'qin `/gwel daed kin/`) car leur langue est un point centrale de leurs valeurs puisqu'elle est construite de sorte à favoriser les intéractions respectueuses et bienveillantes. Elle possède aussi un rôle stratégique, car certains mécanismes magiques dépendent du sens des mots.
 
-### Phonologie
+## Phonologie
 
 <!-- CONLANG_PHONOLOGY_TABLES -->
 
 Les diphtongues recensées sont `ae`et `au`.
 
-### Écriture
+## Écriture
 
-Le nibel'qin, comme la pluspart des langues de l'île d'Enok, s'écrit communément avec l'[abjad Valoron](abjad-valoron.html). Cependant, il existe une [écriture cérémoniale](abjad-ceremonial.html) réservé aux rituels et à la haute-magie.
+Le nibel'qin, comme la pluspart des langues énoquines, s'écrit communément avec l'[abjad Valoron](abjad-valoron.html). Cependant, il existe une [écriture cérémoniale](abjad-ceremonial.html), plus longue à rédiger, réservée aux rituels et à la haute-magie.
 
-Pour faciliter sa lecture et son écriture en ligne, il existe également une version romanisée détailée ci-dessous.
+Pour faciliter sa retranscription, il existe également une version romanisée détailée ci-dessous.
 
-#### Romanisation
+#### Romanisation et ordonnancement
 
-Les graphèmes suivants correspondent aux phonèmes de l'inventaire :
+Les graphèmes suivants sont rangés dans l'ordre pebidetique, c'est-à-dire l'ordre du dictionnaire Nibel'qin. Le pebide contient 42 graphèmes distincts, dont plusieurs digraphes et caractères accentués. Chaque graphème n'encode qu'un unique phonème. La réciproque est vrai, exception faite du son /k/ qui peut s'écrire "q" ou "k" en fonction de l'étymologie du mot. Le ogonek, sorte de petite cédille sous les voyelles, sert à marquer l'allongement vocalique. L'accent tréma différencie certaines voyelles proches. Remarquez que, `h` note `/ħ/` lorsqu'il précède une voyelle portant un accent grave : `hò`, `hè`, `hì`, `hù`, `hà`, mais dans les autres positions, `h` note `/h/`. 
 
 <div class="grapheme-card-list">
-<grapheme-card gp="P" name="pe" ipa="p"/>
-<grapheme-card gp="B" name="bi" ipa="b"/>
-<grapheme-card gp="D" name="de" ipa="d"/>
-<grapheme-card gp="T" name="te" ipa="t"/>
-<grapheme-card gp="J" name="je" ipa="j"/>
-<grapheme-card gp="Ę" name=" ̨enek" ipa="eː"/>
-<grapheme-card gp="E" name="e" ipa="e"/>
-
-<grapheme-card gp="K" name="ke" ipa="k"/>
-<grapheme-card gp="G" name="ge" ipa="g"/>
-<grapheme-card gp="F" name="fi" ipa="f"/>
-<grapheme-card gp="V" name="va" ipa="v"/>
-<grapheme-card gp="AU" name="au" ipa="au"/>
-<grapheme-card gp="Ą" name=" ̨anak" ipa="aː"/>
-<grapheme-card gp="A" name="a" ipa="a"/>
-
-<grapheme-card gp="S" name="si" ipa="s"/>
-<grapheme-card gp="TS" name="tsi" ipa="t͡s"/>
-<grapheme-card gp="DJ" name="dji" ipa="d͡ʒ"/>
-<grapheme-card gp="TR" name="tra" ipa="ʈ͡ʂ"/>
-<grapheme-card gp="DR" name="dre" ipa="ɖ͡ʐ"/>
-<grapheme-card gp="O" name=" ̨onok" ipa="o"/>
-<grapheme-card gp="O" name="o" ipa="o"/>
-
-<grapheme-card gp="Ä" name="ä" ipa="æ"/>
-<grapheme-card gp="Z" name="ze" ipa="z"/>
-<grapheme-card gp="H" name="he" ipa="h"/>
-<grapheme-card gp="R" name="ri" ipa="ɾ"/>
-<grapheme-card gp="HR" name="hre" ipa="ʁ"/>
-<grapheme-card gp="Ǫ̈" name=" ̨önök" ipa="œː"/>
-<grapheme-card gp="Ö" name="ö" ipa="œ"/>
-
-<grapheme-card gp="N" name="ne" ipa="n"/>
-<grapheme-card gp="M" name="me" ipa="m"/>
-<grapheme-card gp="W" name="wär" ipa="w"/>
-<grapheme-card gp="Į" name=" ̨inek" ipa="iː"/>
-<grapheme-card gp="I" name="i" ipa="i"/>
-<grapheme-card gp="Ų¨" name=" ̨ünök" ipa="yː"/>
-<grapheme-card gp="Ü" name="ü" ipa="y"/>
-<grapheme-card gp="Ų" name="unak" ipa="uː"/>
-<grapheme-card gp="U" name="u" ipa="u"/>
-
-<grapheme-card gp="AN" name="an" ipa="ã"/>
-
-<grapheme-card gp="HÒ" name="hò" ipa="ħ"/>
-
-<grapheme-card gp="AE" name="ae" ipa="ae"/>
-<grapheme-card gp="L" name="lo" ipa="l"/>
+  <grapheme-card gp="P" name="pe" ipa="p"/>
+  <grapheme-card gp="B" name="bi" ipa="b"/>
+  <grapheme-card gp="D" name="de" ipa="d"/>
+  <grapheme-card gp="T" name="te" ipa="t"/>
+  <grapheme-card gp="J" name="je" ipa="j"/>
+  <grapheme-card gp="Ę" name=" ̨enek" ipa="eː"/>
+  <grapheme-card gp="E" name="e" ipa="e"/>
+  <grapheme-card gp="K" name="ke" ipa="k"/>
+  <grapheme-card gp="G" name="ge" ipa="g"/>
+  <grapheme-card gp="F" name="fi" ipa="f"/>
+  <grapheme-card gp="V" name="va" ipa="v"/>
+  <grapheme-card gp="AU" name="au" ipa="au"/>
+  <grapheme-card gp="Ą" name=" ̨anak" ipa="aː"/>
+  <grapheme-card gp="A" name="a" ipa="a"/>
+  <grapheme-card gp="S" name="si" ipa="s"/>
+  <grapheme-card gp="TS" name="tsi" ipa="t͡s"/>
+  <grapheme-card gp="DJ" name="dji" ipa="d͡ʒ"/>
+  <grapheme-card gp="TR" name="tra" ipa="ʈ͡ʂ"/>
+  <grapheme-card gp="DR" name="dre" ipa="ɖ͡ʐ"/>
+  <grapheme-card gp="O" name=" ̨onok" ipa="o"/>
+  <grapheme-card gp="O" name="o" ipa="o"/>
+  <grapheme-card gp="Ä" name="ä" ipa="æ"/>
+  <grapheme-card gp="Z" name="ze" ipa="z"/>
+  <grapheme-card gp="H" name="he" ipa="h"/>
+  <grapheme-card gp="R" name="ri" ipa="ɾ"/>
+  <grapheme-card gp="HR" name="hre" ipa="ʁ"/>
+  <grapheme-card gp="Ǫ̈" name=" ̨önök" ipa="œː"/>
+  <grapheme-card gp="Ö" name="ö" ipa="œ"/>
+  <grapheme-card gp="N" name="ne" ipa="n"/>
+  <grapheme-card gp="M" name="me" ipa="m"/>
+  <grapheme-card gp="W" name="wär" ipa="w"/>
+  <grapheme-card gp="Q" name="iq" ipa="k"/>
+  <grapheme-card gp="Į" name=" ̨inek" ipa="iː"/>
+  <grapheme-card gp="I" name="i" ipa="i"/>
+  <grapheme-card gp="Ų¨" name=" ̨ünök" ipa="yː"/>
+  <grapheme-card gp="Ü" name="ü" ipa="y"/>
+  <grapheme-card gp="Ų" name="unak" ipa="uː"/>
+  <grapheme-card gp="U" name="u" ipa="u"/>
+  <grapheme-card gp="AN" name="an" ipa="ã"/>
+  <grapheme-card gp="HÒ" name="hò" ipa="ħ"/>
+  <grapheme-card gp="AE" name="ae" ipa="ae"/>
+  <grapheme-card gp="L" name="lo" ipa="l"/>
 </div>
 
-En romanisation, `h` note `/ħ/` lorsqu'il précède une voyelle portant un accent grave : `hò`, `hè`, `hì`, `hù`, `hà`. Dans les autres positions, `h` note `/h/`. 
-
 Les diphtongues `ae` et `au` ne peuvent pas être immédiatement précédées ou suivies des spirantes `/j/` et `/w/`.
+
+La phrase ci-dessous n'est pas une locution très naturelle, mais elle a la particularité de ne présenter qu'une seule occurence de chaque graphème et donc de chaque phonème du Nibel'qin. Par conséquent, c'est une démonstration complète des sonorités de la langue.
 
 ![phrase contenant une occurance de chaque phonème du nibel'qin][nbq-phrase-tout-phonemes]
 
 
-### Morphologie
+## Morphologie
 
 Le nibel'qin est une langue agglutinante à fort caractère synthétique. Voici les éléments clés qui caractérisent cette morphologie :
 
@@ -170,11 +160,11 @@ Le nibel'qin est une langue agglutinante à fort caractère synthétique. Voici 
 
 - **Haut degré de synthèse :** Un seul mot rassemble une quantité importante d'informations grammaticales (aspect, temps, personne, sujet). 
 
-- **Composition et dérivation riches :** La langue agglutine des racines denses pour former de nouveaux concepts complexes, comme Oejuniberin (« l'épousé·e de c'iel qui protège / du roi·eine») ou Baek'dimberin (« c'iels qui savent construire»).
+- **Composition et dérivation riches :** La langue agglutine des racines denses pour former de nouveaux concepts complexes, comme Öjunibehrin (« l'épousé·e de c'iel qui protège / du roi·eine») ou Baek'dimbehrin (« c'iels qui savent construire»).
 
 ### Système de cas
 
-Le système repose sur des morphèmes de domaine déclinés à différents mode.
+Le système repose sur des morphèmes de domaine déclinés à différents mode. 
 
 | Domaine | Origine | Cible | Séparation | Colocalisation | État | Intériorité |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -245,7 +235,7 @@ Il n'y a pas de pronoms personels, ni de genres. La pluspart des verbes se conju
 - la 1ère, 2ème et 3ème du pluriel large --> "nous", "vous", "iels" indénombrables ou en très grande quantité (foule, peuple, quantité indénombrable).
  
 
-#### Jae'bet - Verbe du Ier groupe
+#### Jaebet - Verbe du Ier groupe
 
 Les verbes en -bet ont leur radical qui se termine toujours par une voyelle.
 Ex : Zehe**bet** (diriger), Elu**bet** (éclairer), Juni**bet** (brûler).
@@ -300,144 +290,171 @@ EXEMPLES
 | **2pl** | Zehebįbi | Zehebęti | Zehebęlfir |
 | **3pl** | Zehebąba | Zehetętet | Zehebęlfar |
 
-Remarquez que lorsqu'une diphtongue n'existe pas dans la phonologie de la langue, la voyelle précédente est assimilée. C'est le cas pour zeheala → zehala, puisque la diphtongue "ea" n'existe pas. On remarque également qu'on écrit eluava et juniava pour garder la régularité de l'orthographe avec l'alphabet latin et non "elwava" ni "junjava" bien que cela correspond en effet au phonemes "w" et "j". 
+Remarquez que lorsqu'une diphtongue n'existe pas dans la phonologie de la langue, la voyelle précédente est assimilée. C'est le cas pour zeheala → zehala, puisque la diphtongue "ea" n'existe pas. On remarque également qu'on écrit eluava et juniava pour garder la régularité de l'orthographe avec l'alphabet latin et non "elwava" ni "junjava" bien que cela correspond en effet aux phonemes /w/ et /j/. 
 
-#### Jae'jat - Verbe du IIer groupe
-#### Jae'set - Verbe du IIIer groupe
+#### Jaejat - Verbe du IIer groupe
+#### Jaeset - Verbe du IIIer groupe
 #### Jaek - Verbe du IVer groupe
 
 ### Expression du futur
+### Volitif
+
+## Syntaxe - !!!! BROUILLON PAS FINI !!!!
+
+### Règle des poids de syntagmes
+
+En Nibelqin, l'ordre des mots est crucial pour comprendre leur fonction syntaxique, c’est-à-dire, leur rôle dans la phrase. Le mot ou syntagme portant l’information la plus importante est placée en premier. On dit qu’il contient l’information capitale, qu’il est de poids ou d’importance supérieur, ou encore qu’il porte l’emphase. Ainsi, les éléments s’ordonne dans l’ordre décroissant de leur poids. C’est ce qu’on appelle l’ordre du poids des syntagmes. Une conséquence de ce fonctionnement est que l’intention du locuteur sur ce qu’iel veut mettre en lumière, c'est-à-dire ce qu’iel considère comme important, peut modifier cet ordre. C’est pourquoi il existe des règles de priorité et des éléments invariables en position appelés des statiques.
 
 
-## Syntaxe
+>|
+**🎓 Ordre naturel des syntagmes**
+Action > Objet > Agent
+|<
+ 
 
-En Nibelqin, l'ordre des mots est crucial pour comprendre leur fonction
-syntaxique, c’est-à-dire, leur rôle dans la phrase.
-Le mot ou syntagme portant l’information la plus importante est placée en
-premier. On dit qu’il contient l’information capitale, qu’il est de poids ou
-d’importance supérieur, ou encore qu’il porte l’emphase. Ainsi, les éléments
-s’ordonne dans l’ordre décroissant de leur poids. C’est ce qu’on appelle l’ordre
-du poids des syntagmes.
-Une conséquence de ce fonctionnement est que l’intention du locuteur sur ce
-qu’iel veut mettre en lumière, soit ce qu’iel considère comme important, peut
-modifier cet ordre. C’est pourquoi il existe des règles de priorité et des
-éléments invariables en position appelés des statiques.
+L’action, généralement indiqué par un verbe, renseigne l’information la plus capitale, puisqu’elle est la raison pour laquelle la phrase est énoncée. De plus, en Nibel'qin, la terminaison d’un verbe conjugué indique sans ambiguïté à quelle personne et à quel temp l’action est effectuée. En somme, un verbe conjugué compte trois poids d’informations et se place en tête de proposition.
 
-Tout complément circonstanciel se place en première position, avant le verbe. Ainsi, `Juntsaezįr` (« au crépuscule ») ouvre la phrase ; `zįr` signifie « maintenant ». Le verbe conjugué vient ensuite.
+L’objet, indiqué par un Complément d’Objet Direct ou Indirecte, complète le verbe en indiquant qui ou quoi subit l’action. C’est la seconde information la plus importante; elle se place donc juste après le verbe.
 
-📖 Règles des poids de syntagmes
-→
-Action > Objet > comp. Agent
+> Ex : Sin zųra.
+> mange-1SG pomme.
+> ⇒ Je mange une pomme.
 
-L’action, généralement indiqué par un verbe, renseigne l’information la plus
-capitale, puisqu’elle est la raison pour laquelle la phrase est énoncée. De plus,
-en Nibelung, la terminaison d’un verbe conjugué indique sans ambiguïté à
-quelle personne et à quel temp l’action est effectuée. En somme, un verbe
-conjugué compte trois poids d’informations et se place en tête de proposition,
-après l'éventuel complément circonstanciel qui pose le cadre.
-L’agent qui initie l’action est une précision optionnelle. En effet, puisque le
-verbe conjugué informe déjà des informations de temps et de personnes, et
-que c’est souvent les seules informations qui intéresse l’interlocuteur
-nibelophone, son absence gêne rarement la compréhension de la phrase. Cela
-s’explique par la culture très communautaire du peuple de Nibel, qui agissent
-rarement seule, l’agent est donc souvent une masse ou déductible du
-contexte. Si l’on souhaite préciser qui agit, on utilise un complément d’agent
-qui se place en dernier de par son caractère optionnelle.
 
-L’objet, généralement indiqué par un Complément d’Objet Direct ou Indirecte,
-complète le verbe en indiquant qui subit l’action. C’est la seconde information
-la plus importante et se place donc juste après le verbe.
+L'information apportée par un verbe à l'infinitf est moins importante que le verbe principale. Cette donnée sert à compléter le verbe, sans elle, le sens de la phrase peut-être totalement différent. Par exemple, "iel sort dehors" n'a rien à voir avec "iel sort manger dehors", ni avec "iel sort travailler dehors". L'information caractérisant toujours l'action, le verbe à l'infinitif sera placé avant l'objet mais après le verbe conjugué.
 
-Certains verbes ont une particule qui change leur signification. Cette particule
-est donc porteuse d’informations. Néanmoins, on la place après l’objet pour
-forcer l’interlocuteur à attendre la fin pour connaître l’information complète. Il
-s’agit donc du seul moment où un syntagme de poids fort, ici la particule, est
-placé après un élément de poids inférieur, ici l’objet. On appelle cela, la règle
-de l’encadrement de l’objet.
+> Ex : Nehebet zųranekes.
+> préparer pomme-gâteau.
+> ⇒ Préparer un gâteau aux pommes.
 
-📖 Règle de l’encadrement de l’objet
-→
-Action > Objet > Particule > comp. Agent
 
-Remarquons que les
-verbes à particule sont généralement lié à l’expression de la direction ou de la
-position. Par conséquent, les nibelophones vont naturellement être attentifs à
-la suite de la phrase pour repérer le reste de l’information capitale.
+L’agent qui initie l’action est une précision optionnelle. En effet, puisque le verbe conjugué informe déjà des informations de temps et de personne — et que c’est souvent les seules informations qui intéresse l’interlocuteur nibelophone — son absence gêne rarement la compréhension de la phrase. Cela s’explique par la culture très communautaire des peuples d'Enoq, qui agissent rarement seule, l’agent est donc souvent indéfini ou déductible du contexte. 
 
-Ajout et déplacement d’emphase
-Lorsqu’il y a un verbe conjugué, il est placé par défaut en premier. C’est
-l’emphase naturelle d’une locution nibeline, après l’éventuel complément
-circonstanciel placé en tête pour poser le cadre.
+> Ex : Neheba aru.
+> prépare-3SG bébé.
+> ⇒ On prépare le bébé.
 
-📖 Ex : Neheba aru.
-[iel] prépare [le] bébé.
-⇒ On prépare le bébé.
+Préciser l’agent, alors qu'il est optionel, attire sur lui l’attention de l’interlocuteur. On dit qu'il porte une emphase secondaire. Néanmoins, son poids reste inférieur à l’action qui, par ses trois poids d’information, porte l’emphase principale. C'est pourquoi la position de l'agent demeure la dernière. 
 
-Ajouter une précision sur l’agent avec un complément d’agent porte
-automatiquement l’attention de l’interlocuteur sur cette information. Par
-conséquent, une emphase dite secondaire est placée sur ce complément.
-Néanmoins, son poids restant inférieur à l’action qui, avec ses trois poids
-d’information, porte l’emphase principale, sa position demeure la dernière.
-Dans l’exemple ci-dessous, le mot portant l’emphase secondaire est souligné.
+En français, la traduction la plus proche de l'emphase secondaire revient à repréciser qui agit avec un complément d'agent. Voici un exemple où le mot portant l’emphase secondaire est souligné.
 
-📖 Ex : Neheba aru baba.
-[iel] prépare [le] bébé[,] papa.
-⇒ Il prépare le bébé, papa.
+> Ex : Neheba aru __baba__.
+> prépare-3SG bébé papa.
+> ⇒ Il prépare le bébé, __papa__.
 
-Parfois, on souhaite mettre l’accent sur un élément autre que l’action dans
-notre phrase. C’est le cas par exemple quand on répond à une question :
+
+
+### Règle de l'encadrement de l'objet
+
+Certains verbes ont une particule qui change leur signification. C'est le cas des verbes de mouvement qui on besoin de préciser une direction. 
+
+> Linset --> Aller
+> Kudo linset --> Venir de
+> Kudro linset --> Entrer dans
+> Kuda/Kutsa linset --> Aller vers/sur
+> Kude linset --> Partir de
+ 
+Cette particule est donc porteuse d’informations d'action. Néanmoins, on la place après l’objet pour forcer l’interlocuteur à attendre la fin pour connaître l’information complète. Il s’agit donc du seul moment où un syntagme de poids fort, ici la particule du verbe, est placé après un élément de poids inférieur, ici l’objet. On appelle cela, la règle de l’encadrement de l’objet.
+
+>|
+**🎓 Règle de l’encadrement de l’objet**
+Action > Objet > Complément du verbe > Agent
+|<
+
+Remarquons que les nibelophones savent quand un verbe peut avoir une particule et vont naturellement être attentifs à la suite de la phrase pour repérer le reste de l’information capitale.
+
+> Ex : Lin Pahrį al Hrųan kuda.
+> Aller-1SG Paris et Rouen V.PART.ALLATIF.
+> ⇒ Je vais à Paris et à Rouen.
+
+Cette logique fonctionne aussi pour les verbes modaux et l'infinitif auquel il se rapporte. En effet, un modal n'étant jamais employé seul, on sait naturellement que l'information est incomplète tant qu'on a pas entendu l'infinitif qui l'accompagne, ce qui force à écouter toute la pharse. L'infinitif des verbes modaux se retrouve donc, non pas après le verbe conjugué comme d'habitude, mais en dernière position.
+
+> Ex : Van zųranekes nehebet.
+> dois-1SG pomme-gâteau préparer.
+> Je dois préparer un gâteau aux pommes. 
+
+### Déplacement d'emphase et voix passive
+
+Parfois, on souhaite mettre l’accent sur un élément autre que l’action dans notre phrase. C’est le cas par exemple quand on répond à une question :
+
 - Où est le nourrisson ?
 - Le nourrisson, on le prépare.
 
-Ou que l’information la plus importante n’est simplement pas contenu dans
-l’action :
+Ou que l’information la plus importante n’est simplement pas contenu dans l’action :
+
 - De l’eau, il sortait des vaches.
 - Des vaches sortaient de l’eau.
-Dans la première phrase, on comprend bien que le narrateur souhaite que l’on
-porte notre attention d’avantage sur l’eau que sur les vaches. L’emphase que
-l’on porte naturellement sur “les vaches” en français dans la seconde phrase,
-est déplacé sur “l’eau” dans la première phrase.
-En Nibelung déplacer
 
-l’emphase principale sur l’objet, se fait grâce à la règle d’Inversion Verbe-
-Objet. Cela peut se traduire par la voix passive en français.
+Dans la première phrase, on comprend bien que le narrataire souhaite que l’on porte notre attention d’avantage sur l’eau que sur les vaches. L’emphase portée naturellement par “les vaches” en français dans la seconde phrase, est déplacé sur “l’eau” dans la première phrase. En Nibel'qin déplacer l’emphase principale sur l’objet, se fait grâce à la règle d’Inversion Verbe-Objet. Cela peut se traduire par la voix passive en français.
 
 
-📖 Règle d’Inversion Verbe-Objet
-A) Emphase principale déplacée sur l’objet
+>|
+**🎓  Règle d’Inversion Verbe-Objet**
 
-→ Aru neheba.
-[le] bébé[, iel] prépare.
-⇒ Le bébé, on le prépare.
+OBJET > ACTION > AGENT
 
-B) Emphase principale déplacée sur l’objet et précision de l’agent
-→ Aru neheba baba.
-[le] bébé[, iel] prépare[,] papa.
-⇒ Le bébé, il est préparé par papa.
+A) __Emphase principale déplacée sur l’objet__
 
-Lorsque le verbe présente une particule, et que l’emphase est déplacée sur
-l’objet, la règle d’Inversion Verbe-Objet prime sur la règle d’encadrement.
-L’agent, de part son caractère optionnelle, restera toujours en dernière
-position avec une emphase secondaire. On remarque donc que l’agent est un
-statique, sa position sera toujours en dernier peut importe l’intention du
-locuteur, il est donc un point de repère dans la phrase.
+Aru neheba.
+bébé prépare-3SG.
+⇒ Le bébé, on le prépare. / Le bébé est préparé
+
+B) __Emphase principale déplacée sur l’objet et précision de l’agent__
+
+Aru neheba __baba__.
+bébé prépare-3SG papa.
+⇒ Le bébé, __papa__ le prépare. / Le bébé est préparé par papa
+
+C) __Emphase principale déplacée sur l'objet et verbe à particule__
+
+Pahrį al Hrųan linkuda
+Paris et Rouen aller-1SG-V.PART.ALLATIF.
+⇒ À Paris et à rouen, je vais
+
+D) __Emphase principale déplacée sur l'objet et verbe modal__
+
+Zųranekes nehebet van.
+pomme-gâteau préparer dois-1SG.
+⇒ Un gâteau au pomme, je dois préparer. / Un gâteau au pomme dois être préparé par moi.
+
+|<
+
+Pour un verbe modal ou à particule, lorsque l’emphase est déplacée sur l’objet, la règle d’Inversion Verbe-Objet prime sur la règle d’encadrement. Pour les verbes modaux, ce n'est jamais l'objet seul qui est mis en avant, l'action qu'il subit pass aussi devant le modal. L’agent, de part son caractère optionnelle, restera toujours en dernière position avec une emphase secondaire. On remarque donc que l’agent est un statique, sa position sera toujours en dernier peut importe l’intention du locuteur, il est donc un point de repère dans la phrase.
 
 
-### Adjectifs et propositions relatives
+### Adjectifs
 
-L'adjectif précède le nom qu'il qualifie et s'y rattache par une apostrophe : `dje'sorare` (« belle mélodie »). Lorsque plusieurs adjectifs qualifient le même nom, ils sont reliés par `al` : `eluän'al'rwen'faekhur` (« sonorité claire et argentée »). Le marqueur adjectival `nae` peut exprimer un état ou une qualité.
+L'adjectif s'agglutine devant le nom qu'il qualifie : 
+ 
+> _Ü djesorare._ 
+> DET.DEF belle-mélodie.
+> ⇒ La belle mélodie.
 
-`Albi` est un marqueur relatif comitatif, équivalent à « qui + avec » ou « avec qui ». Il se distingue de `al`, la conjonction « et ». Dans une proposition subordonnée relative introduite par `albi`, le verbe conjugué se place à la fin.
+Lorsque plusieurs adjectifs qualifit un même nom, la conjonction _al_ s'agglutine également avec. un "k" est ajouté si le mot précédent se termine par une voyelle. _al_ n'est obligatoire qu'à partir de trois adjectifs, mais il est commun de l'utiliser quand on a que deux adjectifs, surtout dans un contexte formel ou polis. La romanisation facilite la lecture en séparant les adjectifs par un trait d'union mais il n'y a aucun marqueur de liaison dans les abjads Valoron et Cérémonial.
+
+> _Ü dje-kal-eluänsorare._ 
+> DET.DEF belle-et-claire-mélodie.
+> ⇒ La belle et claire mélodie.
+ 
+On peut aussi utliser le marqueur adjectival `nae` pour exprimer un état ou une qualité qui se rapport au groupe nominale qui le suit. C'est surtout utilisé quand il y a plus q'un seul mot à qualifier.
+Si l'adjectif qualifit plusieurs chose, il est mis au pluriel avec l'affixe _mų_.
+
+> _Ü mųdjenae sorare al zųra._
+> DET.DEF PL-beauté-POSS.ADJECTIVAL mélodie et pomme.
+> ⇒ La belle mélodie et la belle pomme. 
+
+
+### Proposition relative
+
+_Albi_ est une conjonction relatif comitatif, équivalent à « avec qui ». Il contracte _al_, la conjonction de coordination « et » et du pronom de reprise _pįl_. Dans une proposition subordonnée relative introduite par _albi_, le verbe conjugué est rejeté à la fin.
 
 L'infinitif se place après son objet. Dans une construction téléologique, l'objet et l'infinitif restent dans le cadre `ga ... kuda`, et le verbe conjugué de la proposition principale ferme la construction.
 
-### Exemple
 
-`Juntsaezįr, sorabąba sorare eluän'al'rwen'faekhur'kdu bǫ̈r'nae lįja'qin; vazahanhòma ga pįl alefaharbet kuda wädjät, albi munügot vąu qieseli.`
+> _Juntsaezįr, sohrabąba sohrahre eluän-al-rwenfaekhurkdu bǫ̈rnae lįjaq; vazahanhòma ga pįl alefaharbet kuda wädjät, albi munügot vąu qieseli._
+> ⇒ Au crépuscule, notre choeur chante une mélodie aux sonorités claires et argentées, à l'état d'unité ; la flûte en roseau résonne afin de la soutenir, avec laquelle les deux sont puissants ensemble.
 
-« Au crépuscule, les membres du chœur chantent une mélodie aux sonorités claires et argentées, à l'état d'unité ; la flûte en roseau résonne afin de la soutenir, avec laquelle les deux sont puissants ensemble. »
-
-Dans cet exemple, `sorabąba` est au pluriel large, le chœur étant traité comme une foule indénombrable. `Juntsaezįr` pose le cadre temporel ; `lįja'qin` désigne les membres du chœur. Dans la dernière relative, `qieseli`, verbe conjugué, est rejeté en fin de proposition.
+Notons que dans cet exemple, _sohrabąba_ est au pluriel large, "notre chœur" étant traité comme une foule indénombrable. _Juntsaezįr_ pose le cadre temporel, les compléments circonstanciel sont des statiques toujours placées en début de phrase. Dans la dernière relative, `qieseli`, verbe conjugué à la troisième personne du dual, est rejeté en fin de proposition.
 
 📖 Règle de priorité de l’Inversion Verbe-Objet
 

@@ -76,6 +76,16 @@ Tout fichier `.md` ou `.html` sous `src/pages/` est compilé en conservant son a
 - Pour un fichier HTML, seul le contenu situé entre ses balises `<body>` est inséré dans le template.
 - Pour un fichier Markdown, son contenu est converti avec Marked.
 
+Un bloc de conseil Markdown peut être délimité par `>|` et `|<`. Le premier paragraphe fournit le header, et le reste le texte. Le build convertit le texte en Markdown puis insère ces deux valeurs dans le composant `src/components/tips.html` :
+
+```markdown
+>|
+**Note**
+
+Texte du conseil.
+|<
+```
+
 Le dossier `src/articles/` est facultatif. S'il existe, ses fichiers Markdown sont également compilés sous `build/pages/`, en conservant leur arborescence interne.
 
 ## Frontmatter

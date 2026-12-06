@@ -368,6 +368,29 @@ blockquote {
     font-style: italic;
 }
 
+.tips {
+    margin: 1rem;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    position: relative;
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    background-color: var(--bg-panel);
+    border: 1px solid var(--primary-color);
+}
+
+.tips-header {
+    margin:0;
+    padding: 4px 8px 0px 8px;
+    border-radius: 6px 6px 0 0;
+    color: var(--bg-light);
+    background-color: var(--primary-color);
+}
+
+.tips-text {
+    padding: 4px 8px;
+}
+
 article {
     background-color: var(--bg-main);
     padding: 24px;
