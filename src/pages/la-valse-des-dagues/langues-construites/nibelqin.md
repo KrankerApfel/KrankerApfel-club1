@@ -300,7 +300,7 @@ Remarquez que lorsqu'une diphtongue n'existe pas dans la phonologie de la langue
 ### Expression du futur
 ### Volitif
 
-## Syntaxe - !!!! BROUILLON PAS FINI !!!!
+## Syntaxe 
 
 ### Conventions de glossage
 
@@ -440,29 +440,29 @@ Pour un verbe modal ou à particule, lorsque l’emphase est déplacée sur l’
 
 L'adjectif s'agglutine devant le nom qu'il qualifie : 
  
->> _Ü dje|sorare._
+>> _Ü dje|sohrahre._
 >> DEF.ART belle-mélodie.
 >> ‘La belle mélodie.’
 
-Lorsque plusieurs adjectifs qualifit un même nom, la conjonction _al_ s'agglutine également avec. un "k" est ajouté si le mot précédent se termine par une voyelle. _al_ n'est obligatoire qu'à partir de trois adjectifs, mais il est commun de l'utiliser quand on a que deux adjectifs, surtout dans un contexte formel ou polis. La romanisation facilite la lecture en séparant les adjectifs par un trait d'union mais il n'y a aucun marqueur de liaison dans les abjads Valoron et Cérémonial.
+Lorsque plusieurs adjectifs qualifit un même nom, la conjonction _al_ s'agglutine également avec. un "k" est ajouté si le mot précédent se termine par une voyelle. _al_ n'est obligatoire qu'à partir de trois adjectifs, mais il est commun de l'utiliser quand on a que deux adjectifs, surtout dans un contexte formel ou polis.
 
->> _Ü dje|kal|eluän|sorare._
+>> _Ü dje|kal|eluän|sohrahre._
 >> DEF.ART belle-et-claire-mélodie.
 >> ‘La belle et claire mélodie.’
  
-On peut aussi utliser le marqueur adjectival `nae` pour exprimer un état ou une qualité qui se rapport au groupe nominale qui le suit. C'est surtout utilisé quand il y a plus q'un seul mot à qualifier.
+On peut aussi utliser le marqueur adjectival _nae_ pour exprimer un état ou une qualité qui se rapport au groupe nominale qui le suit. C'est surtout utilisé quand il y a plus q'un seul mot à qualifier.
 Si l'adjectif qualifit plusieurs chose, il est mis au pluriel avec l'affixe _mų_.
 
->> _Ü mų|dje|nae sorare al zųra._
+>> _Ü mų|dje|nae sohrahre al zųra._
 >> DEF.ART PL-beauté-ADJZ mélodie et pomme.
 >> ‘La belle mélodie et la belle pomme.’
 
 
 ### Proposition relative
 
-_Albi_ est une conjonction relatif comitatif, équivalent à « avec qui ». Il contracte _al_, la conjonction de coordination « et » et du pronom de reprise _pįl_. Dans une proposition subordonnée relative introduite par _albi_, le verbe conjugué est rejeté à la fin.
+_Albi_ est une conjonction relatif comitatif, équivalent à « avec qui ». Il contracte _al_, la conjonction de coordination « et » et le pronom de reprise _pįl_. Dans une proposition subordonnée relative introduite par _albi_, le verbe conjugué est rejeté à la fin.
 
-L'infinitif se place après son objet. Dans une construction téléologique, l'objet et l'infinitif restent dans le cadre `ga ... kuda`, et le verbe conjugué de la proposition principale ferme la construction.
+Dans une construction causative, l'objet et l'infinitif restent dans le cadre `ga ... kuda`, et le verbe conjugué de la proposition principale ferme la construction.
 
 
 > _Juntsaezįr, sohrabąba sohrahre eluän-al-rwenfaekhurkdu bǫ̈rnae lįjaq; vazahanhòma ga pįl alefaharbet kuda wädjät, albi munügot vąu qieseli._
@@ -470,6 +470,7 @@ L'infinitif se place après son objet. Dans une construction téléologique, l'o
 
 Notons que dans cet exemple, _sohrabąba_ est au pluriel large, "notre chœur" étant traité comme une foule indénombrable. _Juntsaezįr_ pose le cadre temporel, les compléments circonstanciel sont des statiques toujours placées en début de phrase. Dans la dernière relative, `qieseli`, verbe conjugué à la troisième personne du dual, est rejeté en fin de proposition.
 
+#### Mémento (!! brouillon pas fini !!)
 >|
 **🎓 Résumé des règles**
 
@@ -553,26 +554,3 @@ OBJET > INFINITIF > MODAL CONJUGUÉ
 >> pommes_gâteau préparer-INF devoir.1SG.
 >> ‘Un gâteau aux pommes, je dois préparer.’
 |<
-
-📖 Règle de priorité de l’Inversion Verbe-Objet
-
-A ) Emphase principale sur l’action.
->> Kale|ba zųra kudu.
->> posséder-3SG pomme V.PART.INS.
->> ‘On donne la pomme.’
-
-B ) Emphase principale déplacée sur l’objet : priorité à l’inversion
->> Zųra kale|ba kudu.
->> pomme posséder-3SG V.PART.INS.
->> ‘La pomme, on la donne.’
-
-A’ ) Emphase principale sur l’action et précision de l’agent.
->> Kale|ba zųra kudu mama.
->> posséder-3SG pomme V.PART.INS maman.
->> ‘Maman donne la pomme.’
-
-B’ ) Emphase principale déplacée sur l’objet et précision de l’agent :
-priorité à l’inversion
->> Zųra kale|ba kudu mama.
->> pomme posséder-3SG V.PART.INS maman.
->> ‘La pomme, maman la donne.’
